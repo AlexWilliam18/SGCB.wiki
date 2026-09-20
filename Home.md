@@ -1,1 +1,2 @@
-Página para atualizações futuras do projeto
+# SGCB — Sistema de Gestão de Containers Barreto
+
