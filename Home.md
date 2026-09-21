@@ -383,5 +383,110 @@ Next.js · Progressive Web App (PWA) · modelo cascata
 | MUAWWAL, A. (2024). The Implementation of PWA (Progressive Web App) Technology in Enhancing Website Performance & Mobile Accessibility. *Buletin Pos dan Telekomunikasi*, 22(1), 25–36 | Fundamenta a escolha de PWA | [[DOI 10.17933/bpostel.v22i1.395](https://doi.org/10.17933/bpostel.v22i1.395)](https://doi.org/10.17933/bpostel.v22i1.395) | ✅ |
 
 #### Para frente
-
+ 
 Pendente de consulta.
+ 
+---
+ 
+## 9. Yang et al. (2022) — Política ótima de racionamento de capacidade para locação de contêineres
+ 
+| Campo | Informação |
+|---|---|
+| **Título** | Optimal Capacity Rationing Policy for a Container Leasing System with Multiple Kinds of Customers and Substitutable Containers |
+| **Autores** | Xufeng Yang; Juliang Zhang; Wen Jiao; Hong Yan |
+| **Instituição** | Beijing Jiaotong University (China); University of Exeter Business School (Reino Unido); Zhejiang Shuren University (China) |
+| **Ano** | 2022 (publicado online em 19 mai. 2022); versão impressa: 2023 |
+| **Publicação** | *Management Science*, v. 69, n. 3, p. 1468–1485 |
+| **DOI** | [10.1287/mnsc.2022.4425](https://doi.org/10.1287/mnsc.2022.4425) |
+| **Link** | [pubsonline.informs.org](https://pubsonline.informs.org/doi/epdf/10.1287/mnsc.2022.4425) (acesso institucional/pago) · [PDF gratuito — repositório da University of Exeter](https://ore.exeter.ac.uk/repository/bitstream/10871/129685/1/mnsc.2022.4425.pdf) |
+| **Acesso** | Restrito na Informs (assinatura); cópia de acesso aberto disponível no repositório institucional da Universidade de Exeter |
+| **Status** | ✅ |
+ 
+### Resumo
+ 
+Os autores estudam uma empresa de locação de contêineres que possui dois tipos de unidade — elementar e premium —, substituíveis apenas no sentido descendente (um contêiner premium pode atender quem pediu um elementar, mas não o contrário), atendendo três perfis de cliente: clientes contratuais que preferem contêineres elementares, clientes contratuais que exigem contêineres premium e clientes avulsos, que aceitam qualquer um dos dois tipos. O problema é modelado como um Processo de Decisão de Markov, e os autores provam que a política ótima de alocação de capacidade tem estrutura de limiares — de racionamento, de substituição e de prioridade —, todos dependentes de quantos contêineres de cada tipo já estão locados no momento da decisão. Testes numéricos com dados de uma locadora real em Tianjin (China) e de relatórios do setor (Drewry) mostram que permitir a substituição eleva a receita entre 3% e 8% em relação a gerir os dois tipos separadamente, e que a política ótima supera tanto uma política "míope" (alocar sempre que possível) em 3% a 12% quanto uma política de alocação aleatória em 3% a 8%.
+ 
+### Abordagem metodológica
+ 
+Pesquisa Operacional / Processo de Decisão de Markov (MDP) — não há desenvolvimento de software; é um modelo matemático de gestão de capacidade e precificação, publicado em periódico de primeira linha da área (Management Science, INFORMS).
+ 
+### Relevância para o SGCB
+ 
+- É o estudo mais diretamente aplicável a contêineres localizado em toda a revisão: mesma distinção elementar/premium, mesmos três perfis de cliente (contratual x avulso) e mesmo problema central — decidir se aceita, recusa ou substitui um pedido conforme a disponibilidade de cada tipo.
+- Confirma, com dados reais, que permitir substituição entre tipos de contêiner aumenta a receita — argumento direto para o SGCB permitir que um contêiner de categoria superior atenda um pedido de categoria inferior quando não há unidade exata disponível (nunca o contrário).
+- Mostra que uma política de alocação "míope" (entregar o contêiner assim que alguém pede, sem considerar clientes futuros) perde receita significativa frente a uma política que raciona a capacidade — argumento acadêmico para o SGCB registrar a categoria/prioridade do cliente, e não apenas "primeiro que pediu, primeiro que leva".
+- Confirma que contêineres de categoria superior têm custo de manutenção/armazenagem maior que os elementares, alinhado a outros artigos já revisados sobre grau de conservação e custo de pátio.
+- **Ressalva de escopo:** o modelo matemático completo (MDP com limiares dependentes do estado) é uma sofisticação de pesquisa operacional, não uma funcionalidade a implementar literalmente no SGCB nesta fase — a Casas Barreto não precisa calcular limiares ótimos por programação dinâmica. O valor do artigo é conceitual: fundamenta, com o periódico mais bem avaliado de toda a revisão, a lógica de aceitar/recusar/substituir pedidos e de tratar contêineres de tipos diferentes como recurso escasso e substituível.
+### Snowballing
+ 
+#### Para trás
+ 
+| Trabalho | Relação com o projeto | Link | Status |
+|---|---|---|---|
+| GANS, N.; SAVIN, S. (2007). Pricing and capacity rationing for rentals with uncertain durations. *Management Science*, 53(3), 390–407 | Base direta do modelo: racionamento de capacidade em locação com duração incerta, generalizada neste artigo para dois tipos substituíveis | [Google Acadêmico](https://scholar.google.com/scholar?q=Pricing+and+capacity+rationing+for+rentals+with+uncertain+durations) | ✅ |
+| MILLER, B. L. (1969). A queueing reward system with several customer classes. *Management Science*, 16(3), 234–245 | Trabalho seminal sobre controle de admissão por classe de cliente | [Google Acadêmico](https://scholar.google.com/scholar?q=A+queueing+reward+system+with+several+customer+classes+Miller) | ✅ |
+| SAVIN, S. V.; COHEN, M. A.; GANS, N.; KATALAN, Z. (2005). Capacity management in rental businesses with two customer bases. *Operations Research*, 53(4), 617–631 | Gestão de capacidade de locação com duas bases de clientes — análogo direto de ECC/PCC | [Google Acadêmico](https://scholar.google.com/scholar?q=Capacity+management+in+rental+businesses+with+two+customer+bases) | ✅ |
+| BENIGNO, S.; GUERRIERO, F.; MIGLIONICO, G. (2012). A revenue management approach to address a truck rental problem. *Journal of the Operational Research Society*, 63(10), 1421–1433 | Locação de caminhões (ativo pesado), análogo direto ao contêiner | [Google Acadêmico](https://scholar.google.com/scholar?q=A+revenue+management+approach+to+address+a+truck+rental+problem) | ✅ |
+| RAO, U. S.; SWAMINATHAN, J. M.; ZHANG, J. (2004). Multi-product inventory planning with downward substitution, stochastic demand and setup costs. *IIE Transactions*, 36(1), 59–71 | Substituição descendente entre produtos — mesma lógica elementar/premium do SGCB | [Google Acadêmico](https://scholar.google.com/scholar?q=Multi-product+inventory+planning+with+downward+substitution+stochastic+demand+and+setup+costs) | ✅ |
+| JIAO, W.; YAN, H.; PANG, K. W. (2016). Nonlinear pricing for stochastic container leasing system. *Transportation Research Part B: Methodological*, 89, 1–18 | Precificação de locação de contêineres pelo mesmo grupo de pesquisa | [DOI 10.1016/j.trb.2016.05.001](https://doi.org/10.1016/j.trb.2016.05.001) | ✅ |
+ 
+#### Para frente
+ 
+| Trabalho | Relação com o projeto | Link | Status |
+|---|---|---|---|
+| PARK, J.; MOON, I. (2025). Rental pricing and empty container repositioning strategy for a one-way container rental service. *Ocean & Coastal Management*, v. 267, art. 107684 | Já identificado em rodada anterior desta revisão como o único estudo recente específico sobre locação de contêineres; confirmado aqui como citante direto | [Google Acadêmico](https://scholar.google.com/scholar?q=Rental+pricing+and+empty+container+repositioning+strategy+for+a+one-way+container+rental+service) | ✅ |
+| YANG, X.; JIAO, W.; ZHANG, J.; YAN, H. (2022). Capacity management for a leasing system with different equipment and batch demands. *Production and Operations Management*, 31(7), 3004–3020 | Artigo companheiro dos mesmos autores, generaliza o modelo para pedidos em lote | [IDEAS/RePEc](https://ideas.repec.org/a/bla/popmgt/v31y2022i7p3004-3020.html) | ✅ |
+| Artigo em *Quality Technology & Quantitative Management* (12 jan. 2026) e artigo em *IISE Transactions*, v. 57, n. 10 (15 out. 2024) | Citações registradas na própria página do periódico; títulos não confirmados nesta consulta | [Lista de citações — pubsonline.informs.org](https://pubsonline.informs.org/doi/suppl/10.1287/mnsc.2022.4425) | ⚠️ |
+ 
+---
+ 
+## 10. Aini e Mulyono (2022) — Sistema web de locação de equipamentos pesados (PT. Akta Trisad)
+ 
+| Campo | Informação |
+|---|---|
+| **Título** | Sistem Informasi Penyewaan Alat Berat Berbasis Web Pada PT. Akta Trisad |
+| **Autores** | Syarifah Aini; Herry Mulyono |
+| **Instituição** | Pascasarjana, Magister Sistem Informasi, Universitas Dinamika Bangsa, Jambi |
+| **Ano** | 2022 |
+| **Publicação** | *Jurnal Manajemen Sistem Informasi*, v. 7, n. 2, p. 248–260. ISSN 2528-0082 |
+| **DOI** | [10.33998/jurnalmanajemensisteminformasi.2022.7.2.1244](https://doi.org/10.33998/jurnalmanajemensisteminformasi.2022.7.2.1244) |
+| **Link** | [ejournal.unama.ac.id](https://ejournal.unama.ac.id/index.php/jurnalmsi/article/view/1061) |
+| **Acesso** | Aberto |
+| **Status** | ✅ |
+ 
+### Resumo
+ 
+A PT. Akta Trisad é uma empresa de locação de equipamentos pesados (23 unidades, entre escavadeiras, tratores, rolos compactadores e outros) que registrava clientes e transações em Word e Excel, sem integração com banco de dados — o que causava locações duplicadas do mesmo equipamento, dificuldade de busca de dados e divulgação apenas boca a boca. O contato para locação era feito só por telefone, sem visibilidade de disponibilidade, o que agravava o problema de reservas duplicadas. Os autores desenvolveram, pelo método de prototipação, um sistema web com três atores (administrador, visitante e cliente), modelado com diagrama de casos de uso, diagrama de atividades e diagrama de classes. O protótipo cobre cadastro de equipamentos, cadastro e login de clientes, processo de locação online com envio de comprovante de pagamento e contrato assinado, confirmação de status da transação pelo administrador e um módulo de monitoramento que mostra onde cada equipamento está durante a locação.
+ 
+### Tecnologias
+ 
+PHP · MySQL · Prototipação · UML (caso de uso, atividade, classe)
+ 
+### Relevância para o SGCB
+ 
+- Documenta com precisão o risco central do SGCB: **locação duplicada do mesmo ativo por falta de visibilidade de disponibilidade em tempo real**.
+- O **módulo de monitoramento** (mostrar onde o equipamento está e os dados de quem está com ele) é diretamente aplicável ao rastreamento de localização dos contêineres da Casas Barreto.
+- O fluxo de **contrato assinado + comprovante de pagamento** enviados pelo cliente antes da confirmação da locação é um modelo de processo replicável para o módulo de contratos do SGCB.
+- Estrutura de três atores e uso de **status de transação** é compatível com o modelo de eventos recomendado para o SGCB.
+**Ressalva:** rigor moderado — trabalho de mestrado profissional publicado em periódico regional, sem teste de usabilidade ou validação formal reportada; usar como referência de processo e de problema, não como evidência de eficácia.
+ 
+### Snowballing
+ 
+#### Para trás
+ 
+| Trabalho | Relação com o projeto | Status |
+|---|---|---|
+| WIRASTA, W.; FEBRIANSYAH, I. (2014). Perancangan Sistem Informasi Penyewaan Alat-Alat Pesta Berbasis Web Di Narda Pesta. *Jurnal Sistem Informasi*. Jakarta: STMIK LPKIA | Sistema web de locação de equipamentos (festas) — mesmo domínio de locação de ativos físicos | ✅ |
+| SETIAWATI, D. N.; MADDEPPUNGENG, A. Analisis Produktivitas Alat Berat Pada Proyek Pembangunan Pabrik Krakatau Posco Zone IV Di Cilegon | Produtividade de equipamentos pesados em obra — contexto de uso do ativo locado | ✅ |
+ 
+> As demais referências da lista formal do artigo são livros-texto de sistemas de informação (Laudon & Laudon, Pressman, Kendall & Kendall, Marakas & O'Brien, Anggraeni & Irviani) e trabalhos sobre usabilidade e sistemas de biblioteca sem relação direta com locação — não entram no snowballing.
+>
+> Dois trabalhos citados no corpo do texto (seção "Penelitian Sejenis") não aparecem na lista formal de referências do artigo — falha do próprio trabalho, já observada em outros artigos desta revisão. Registrados aqui por completude, sem tratá-los como snowballing formal: SEPTIANI, M.; AFNI, N.; ANDHARSAPUTRI, R. L. (2019), *Perancangan Sistem Informasi Penyewaan Alat Berat*; e ISKANDAR, F.; ASTRI, L. Y.; KISBIANTY, D. (2017), *Perancangan Aplikasi Penyewaan Alat Berat berbasis Web pada PT. Indotruck Citra Pramata Jambi*.
+ 
+#### Para frente
+ 
+| Trabalho | Relação com o projeto | Link | Status |
+|---|---|---|---|
+| Trabalho de conclusão de curso, Universitas Pelita Bangsa | Cita "Pt & Trisad, 2022" ao descrever trabalhos relacionados sobre locação de veículos | [PDF](https://repository.pelitabangsa.ac.id/165/9/Jurnal.pdf) | ✅ |
+| Trabalho de conclusão de curso, Universitas Islam As-Syafi'iyah | Cita explicitamente "Aini & Mulyono (2022)" ao destacar a importância da divulgação rápida e precisa da disponibilidade de equipamentos | [PDF](https://repo.unias.ac.id/files/2025/3526/bab-i.pdf) | ✅ |
+ 
