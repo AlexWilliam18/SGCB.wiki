@@ -1,6 +1,6 @@
 # 5 - Levantamento de Requisitos
 
-## Apresentação de Proposta ao Cliente
+## Entrevista 1 📋
 ### Apresentação de Ideia ao cliente
 Data: 09/08/2026
 
@@ -9,11 +9,48 @@ Entrevistadores: Alex, Bruno, Eduardo e Fabrício
 Entrevistado: Rhuan Barretto
 
 ---
-A entrevista foi feita via Google Meet para apresentar uma proposta de projeto base com o cliente, após o cliente demonstrar interesse com o projeto foi feita a obtenção base da necessidade do cliente para o projeto.
+Com base na transcrição fornecida da reunião "Bate Papo com Cliente - Rhuan Barretto", apresento a estrutura preenchida para a sua wiki em Markdown:
+
+-----
+
+## Entrevista 1 📋
+
+### Roteiro de Entrevista Contextual - Casa Barretto
+
+**Data:** 08/09/2026  
+**Entrevistadores:** Alex, Bruno, Eduardo, Fabrício e Mauro  
+**Entrevistado:** Rhuan Barretto
+
+-----
+
+### Bloco 1: O "Mostre-me" (Shadowing)
+
+O objetivo aqui é ver a tela do computador dele e entender a rotina real.
+
+1.  **"Rhuan, você pode simular o cadastro de um cliente e de uma locação nova no Excel agora para a gente ver como é na prática?"**
+    
+      * **Informações identificadas:** Rhuan utiliza planilhas do Excel desenvolvidas por ele mesmo ao longo de 4 anos com o uso de macros para gerenciar 100% da operação de locação de contêineres, incluindo cadastros e o controle financeiro. O fluxo operacional inicia com o recebimento da demanda, seguido da elaboração do orçamento formal, solicitação de dados para pré-análise financeira, cadastro do cliente no sistema, geração de fatura e entrega do contrato no ato da montagem/entrega do equipamento.
+
+2.  **"Quais ferramentas ou planilhas vocês utilizam atualmente para esse controle?"**
+    
+      * **Informações identificadas:** A operação de locação de equipamentos é totalmente gerenciada por planilhas em Excel com macros próprias. O comércio de materiais de construção, por sua vez, é operado de forma separada utilizando um sistema ERP próprio. Rhuan também conta com um painel (dashboard) em Excel contendo dados comparativos do período de 2022 a 2025.
+
+3.  **"Em média, quanto tempo do seu dia é dedicado apenas ao preenchimento dessas informações?"**
+    
+      * **Informações identificadas:** *A transcrição não especifica o tempo exato em minutos ou horas diárias gastos no preenchimento*, mas indica que a empresa gerencia atualmente mais de 100 equipamentos em locação e que o processo manual de controle abrange orçamentos, pré-análise, cadastros, emissão de faturas e contratos.
+
+4.  **"Quais são os dados exatos que você é obrigado a coletar do cliente nessa etapa?"**
+    
+      * **Informações identificadas:** São coletados os dados necessários para pré-análise financeira e cadastro do cliente. Para o novo sistema, foi sugerido incluir cadastros detalhados de clientes e de equipamentos, contendo especificações técnicas como marca, potência, voltagem (110V/220V) e itens complementares (kits de ferramentas, discos de corte).
+
+5.  **"Qual é o momento exato em que o contrato é gerado e como você avisa o financeiro de que uma nova locação começou?"**
+    
+      * **Informações identificadas:** A fatura e o contrato de locação são gerados após a pré-análise financeira e o cadastro, sendo entregues no ato da montagem/entrega do equipamento. O pagamento pode ocorrer de duas formas: no ato da entrega para uso imediato ou após 30 dias. Como a operação de locação está integrada na mesma estrutura do Excel que Rhuan gerencia, a emissão da fatura coincide com a inclusão no fluxo financeiro.
+
 
 ---
 
-## Entrevista 1 📋 
+## Entrevista 2 📋 
 ### Roteiro de Entrevista Contextual - Casa Barretto
 Data: 03/10/2026
 
@@ -93,7 +130,7 @@ Foco em priorização e inovação.
 
 ---
 
-## Entrevista 2 📋 
+## Entrevista 3 📋 
 
 ### Entrevista Validação - Casa Barretto
 Data: 22/10/2026
