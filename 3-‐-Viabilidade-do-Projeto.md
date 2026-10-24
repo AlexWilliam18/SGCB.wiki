@@ -29,7 +29,7 @@ A Viabilidade Operacional avalia o conhecimento necessário para construir o pro
 | **Bootstrap** | Sistema de grid responsivo (12 colunas), classes utilitárias e uso de componentes prontos (modais, tabelas responsivas, alertas, *cards* e formulários). | Componentes prontos e adaptação para celular/computador. |
 | **Git & GitHub** | Comandos de versionamento (`clone`, `branch`, `commit`, `pull`, `push`, `merge`), resolução de conflitos, fluxo de trabalho em equipe (*feature branching*) e abertura de *Pull Requests*. | Versionamento e controle de alterações em equipe. |
 | **LiveShare** | Conhecimentos básicos de programação, Visual Studio Code, internet e, preferencialmente, Git e GitHub. | Permite que vários desenvolvedores trabalhem juntos no mesmo código em tempo real, facilitando a colaboração, a correção de erros e o desenvolvimento de projetos em equipe. |
-
+| **Node.js** | Conhecimentos básicos de JavaScript, lógica de programação, terminal e gerenciamento de pacotes com npm. | Conversão de HTML5 para PDF na geração de contrato |
 ## Viabilidade Técnica
 
 A Viabilidade Técnica analisa se os recursos tecnológicos, ferramentas, linguagens e infraestrutura escolhidos são adequados para construir e manter o RMS.
