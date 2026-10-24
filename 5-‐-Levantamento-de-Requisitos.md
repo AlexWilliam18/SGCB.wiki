@@ -1,19 +1,6 @@
 # 5 - Levantamento de Requisitos
 
 ## Entrevista 1 📋
-### Apresentação de Ideia ao cliente
-Data: 09/08/2026
-
-Entrevistadores: Alex, Bruno, Eduardo e Fabrício
-
-Entrevistado: Rhuan Barretto
-
----
-Com base na transcrição fornecida da reunião "Bate Papo com Cliente - Rhuan Barretto", apresento a estrutura preenchida para a sua wiki em Markdown:
-
------
-
-## Entrevista 1 📋
 
 ### Roteiro de Entrevista Contextual - Casa Barretto
 
