@@ -21,8 +21,6 @@ Documentação extraída do arquivo `Casa_Barretto_DER.drawio`. Os tipos e nomes
 | `ENUM` | Tipo enumerado | O campo aceita valores de um conjunto definido no banco; os valores específicos não são presumidos nesta documentação. |
 | `—` na coluna Chave | Sem marcação de chave identificada | O campo não aparece marcado como PK ou FK na documentação do diagrama. |
 
-### Relações entre entidades
-
 A tabela abaixo consolida os relacionamentos representados no DER. A cardinalidade é descrita a partir da entidade de origem para a entidade de destino. Quando o relacionamento usa uma tabela associativa, ela aparece como destino da relação. As cardinalidades refletem o padrão indicado pelas chaves estrangeiras e pelo diagrama; a obrigatoriedade de cada lado depende também das restrições de nulidade do banco.
 
 ## `cargos`
@@ -420,6 +418,7 @@ A tabela abaixo consolida os relacionamentos representados no DER. A cardinalida
 | `motivo_estorno` | `VARCHAR(500)` | — | Motivo informado para o estorno. |
 | `criado_em` | `DATETIME` | — | Data e hora de criação do registro. |
 
+### Relações entre entidades
 
 | Entidade origem | Cardinalidade | Entidade destino | Relação |
 |---|---|---|---|
