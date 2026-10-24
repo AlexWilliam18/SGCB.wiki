@@ -28,6 +28,7 @@ A Viabilidade Operacional avalia o conhecimento necessário para construir o pro
 | **CSS3** | Box model, Flexbox, CSS Grid, media queries para responsividade, tipografia e estilização de regras específicas para impressão (`@media print`). | Estilização visual e design da interface. |
 | **Bootstrap** | Sistema de grid responsivo (12 colunas), classes utilitárias e uso de componentes prontos (modais, tabelas responsivas, alertas, *cards* e formulários). | Componentes prontos e adaptação para celular/computador. |
 | **Git & GitHub** | Comandos de versionamento (`clone`, `branch`, `commit`, `pull`, `push`, `merge`), resolução de conflitos, fluxo de trabalho em equipe (*feature branching*) e abertura de *Pull Requests*. | Versionamento e controle de alterações em equipe. |
+| **LiveShare** | Conhecimentos básicos de programação, Visual Studio Code, internet e, preferencialmente, Git e GitHub. | Permite que vários desenvolvedores trabalhem juntos no mesmo código em tempo real, facilitando a colaboração, a correção de erros e o desenvolvimento de projetos em equipe. |
 
 ## Viabilidade Técnica
 
