@@ -38,21 +38,6 @@ A utilização das seguintes linguagens escolhidas se mostram altamente adequada
 - SQL/MySQL
 
 A escolha das linguagens foram feitas a partir de conhecimento da equipe e pesquisa sobre a eficiência e desempenho em sistemas com foco semelhante.
-
----
-
-### Funcionalidades Iniciais
----
-O sistema deverá permitir: 
-
-- Cadastrar produtos ;
-- Cadastrar clientes ;
-- Gerenciar produtos cadastrados ;
-- Gerenciar clientes cadastrados ;
-- Gerar contratos de locação ;
-- Gerenciar contratos ativos e inativos ;
-- Gerenciamento na parte financeira;
-
 ---
 ### Status do Projeto
 ---
