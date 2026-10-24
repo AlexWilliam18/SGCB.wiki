@@ -4,7 +4,371 @@ Documentação extraída do arquivo `Casa_Barretto_DER.drawio`. Os tipos e nomes
 
 ## Diagrama entidade-relacionamento (DER)
 
-<img width="2325" height="1000" alt="Casa_Barretto_DER-01 - DER geral drawio" src="https://github.com/user-attachments/assets/e246aa1d-c78d-42d6-9fba-aab80ceea2a3" />
+```mermaid
+erDiagram
+    CARGOS {
+        BIGINT_UNSIGNED id PK
+        VARCHAR_30 codigo
+        VARCHAR_100 nome
+        SMALLINT_UNSIGNED nivel
+        VARCHAR_255 descricao
+        BOOLEAN ativo
+    }
+    USUARIOS {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED cargo_id FK
+        VARCHAR_150 nome
+        VARCHAR_254 email
+        VARCHAR_25 telefone
+        VARCHAR_255 senha_hash
+        BOOLEAN ativo
+        BOOLEAN deve_alterar_senha
+        DATETIME ultimo_acesso
+        DATETIME senha_alterada_em
+        DATETIME criado_em
+        DATETIME atualizado_em
+    }
+    CARGO_PERMISSOES {
+        BIGINT_UNSIGNED cargo_id PK, FK
+        BIGINT_UNSIGNED permissao_id PK, FK
+    }
+    USUARIO_PERMISSOES {
+        BIGINT_UNSIGNED usuario_id PK, FK
+        BIGINT_UNSIGNED permissao_id PK, FK
+        BIGINT_UNSIGNED alterado_por FK
+        BOOLEAN permitido
+        DATETIME alterado_em
+    }
+    SESSOES_USUARIO {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED usuario_id FK
+        CHAR_64 token_hash
+        DATETIME criado_em
+        DATETIME expira_em
+        DATETIME revogado_em
+        BOOLEAN persistente
+    }
+    RECUPERACOES_SENHA {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED usuario_id FK
+        CHAR_64 token_hash
+        DATETIME criado_em
+        DATETIME expira_em
+        DATETIME utilizado_em
+    }
+    MODULOS {
+        BIGINT_UNSIGNED id PK
+        VARCHAR_30 codigo
+        VARCHAR_100 nome
+        BOOLEAN exclusivo_adm
+    }
+    PERMISSOES {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED modulo_id FK
+        VARCHAR_30 acao
+        VARCHAR_255 descricao
+    }
+    CONDICOES_PAGAMENTO {
+        BIGINT_UNSIGNED id PK
+        VARCHAR_100 nome
+        SMALLINT_UNSIGNED dias_primeiro_vencimento
+        SMALLINT_UNSIGNED intervalo_dias
+        SMALLINT_UNSIGNED numero_parcelas_padrao
+        BOOLEAN ativo
+    }
+    ARQUIVOS {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED enviado_por FK
+        VARCHAR_255 nome_original
+        VARCHAR_500 caminho_armazenamento
+        VARCHAR_100 mime_type
+        BIGINT_UNSIGNED tamanho_bytes
+        CHAR_64 sha256
+        DATETIME criado_em
+    }
+    PESSOA_ANEXOS {
+        BIGINT_UNSIGNED pessoa_id PK, FK
+        BIGINT_UNSIGNED arquivo_id PK, FK
+        VARCHAR_255 descricao
+    }
+    AUDITORIA {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED usuario_id FK
+        VARCHAR_80 entidade
+        BIGINT_UNSIGNED registro_id
+        VARCHAR_40 acao
+        JSON detalhes
+        DATETIME criado_em
+    }
+    PESSOAS {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED condicao_pagamento_id FK
+        BIGINT_UNSIGNED foto_arquivo_id FK
+        BIGINT_UNSIGNED criado_por FK
+        ENUM tipo_cadastro
+        ENUM tipo_pessoa
+        VARCHAR_200 nome_razao_social
+        VARCHAR_200 nome_fantasia
+        VARCHAR_14 cpf_cnpj
+        VARCHAR_254 email
+        VARCHAR_25 telefone
+        DATE data_nascimento
+        VARCHAR_80 nacionalidade
+        VARCHAR_100 profissao
+        VARCHAR_30 rg
+        VARCHAR_30 inscricao_estadual
+        VARCHAR_150 representante_legal
+        VARCHAR_11 cpf_representante
+        DECIMAL_14_2 limite_credito
+        BOOLEAN permite_ultrapassar_limite
+        BOOLEAN ativo
+        DATETIME criado_em
+        DATETIME atualizado_em
+    }
+    ENDERECOS_PESSOA {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED pessoa_id FK
+        ENUM tipo
+        VARCHAR_100 descricao
+        BOOLEAN principal
+        VARCHAR_8 cep
+        VARCHAR_200 rua
+        VARCHAR_20 numero
+        VARCHAR_100 bairro
+        VARCHAR_100 cidade
+        CHAR_2 uf
+        VARCHAR_150 complemento
+        BOOLEAN ativo
+        BIGINT_UNSIGNED principal_pessoa_id
+    }
+    EMPRESAS {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED logo_arquivo_id FK
+        BIGINT_UNSIGNED atualizado_por FK
+        VARCHAR_200 razao_social
+        VARCHAR_200 nome_fantasia
+        VARCHAR_14 cnpj
+        VARCHAR_254 email
+        VARCHAR_25 telefone
+        VARCHAR_8 cep
+        VARCHAR_200 rua
+        VARCHAR_20 numero
+        VARCHAR_100 bairro
+        VARCHAR_100 cidade
+        CHAR_2 uf
+        VARCHAR_150 complemento
+        DATETIME atualizado_em
+    }
+    PREFERENCIAS_CONTRATO {
+        BIGINT_UNSIGNED empresa_id PK, FK
+        BOOLEAN numeracao_automatica
+        VARCHAR_20 prefixo_contrato
+        BIGINT_UNSIGNED proximo_numero_contrato
+        VARCHAR_20 prefixo_locacao
+        BIGINT_UNSIGNED proximo_numero_locacao
+        TEXT condicoes_gerais
+        ENUM regra_vencimento
+        SMALLINT_UNSIGNED dias_alerta_vencimento
+        ENUM contagem_diarias
+        CHAR_3 moeda
+        TINYINT_UNSIGNED casas_decimais
+        ENUM formato_pdf
+        BOOLEAN exibir_produtos
+        BOOLEAN exibir_diarias
+        BOOLEAN exibir_subtotais
+        BOOLEAN exibir_total
+    }
+    CATEGORIAS {
+        BIGINT_UNSIGNED id PK
+        VARCHAR_100 nome
+        BOOLEAN ativo
+    }
+    PRODUTOS {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED categoria_id FK
+        BIGINT_UNSIGNED fornecedor_id FK
+        BIGINT_UNSIGNED criado_por FK
+        VARCHAR_40 codigo
+        VARCHAR_200 nome
+        VARCHAR_500 descricao
+        DECIMAL_14_2 valor_total_bem
+        INT_UNSIGNED limite_inicial
+        INT_UNSIGNED limite_maximo
+        INT_UNSIGNED maximo_estoque
+        BOOLEAN ativo
+        DATETIME criado_em
+    }
+    PRECOS_PRODUTO {
+        BIGINT_UNSIGNED produto_id PK, FK
+        ENUM periodicidade PK
+        DECIMAL_14_2 valor
+    }
+    UNIDADES_FISICAS {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED produto_id FK
+        VARCHAR_50 codigo
+        ENUM estado_operacional
+        VARCHAR_200 localidade
+        DATETIME ultima_vistoria_em
+        TEXT observacoes
+        DATETIME criado_em
+    }
+    MANUTENCOES {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED unidade_id FK
+        BIGINT_UNSIGNED responsavel_usuario_id FK
+        BIGINT_UNSIGNED criado_por FK
+        VARCHAR_100 tipo
+        ENUM prioridade
+        ENUM status
+        DATETIME data_prevista
+        DATETIME iniciada_em
+        DATETIME concluida_em
+        VARCHAR_150 responsavel_externo
+        TEXT descricao
+        DECIMAL_14_2 custo
+        DATETIME criado_em
+    }
+    CONTRATOS {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED empresa_id FK
+        BIGINT_UNSIGNED cliente_id FK
+        BIGINT_UNSIGNED endereco_entrega_id FK
+        BIGINT_UNSIGNED condicao_pagamento_id FK
+        BIGINT_UNSIGNED criado_por FK
+        VARCHAR_50 numero_locacao
+        VARCHAR_50 numero_contrato
+        DATE data_emissao
+        ENUM prazo
+        DATE data_inicio
+        DATE data_fim
+        ENUM periodicidade
+        ENUM status
+        TINYINT_UNSIGNED dia_vencimento
+        DATE primeiro_vencimento
+        SMALLINT_UNSIGNED numero_parcelas
+        DECIMAL_14_2 frete_deslocamento
+        DECIMAL_14_2 outros_valores
+        DECIMAL_14_2 caucao
+        TEXT observacoes
+        TEXT condicoes_gerais_snapshot
+        JSON dados_cliente_snapshot
+        JSON dados_empresa_snapshot
+        JSON dados_entrega_snapshot
+        DATETIME criado_em
+        DATETIME finalizado_em
+        DATETIME cancelado_em
+        VARCHAR_500 motivo_cancelamento
+    }
+    CONTRATO_ITENS {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED contrato_id FK
+        BIGINT_UNSIGNED produto_id FK
+        VARCHAR_500 descricao_snapshot
+        DECIMAL_14_2 valor_unitario_bem_snapshot
+        INT_UNSIGNED quantidade
+        ENUM periodicidade
+        DECIMAL_10_4 numero_periodos
+        DECIMAL_14_2 valor_unitario
+        DECIMAL_14_2 desconto
+        DECIMAL_14_2 outros
+        DECIMAL_14_2 subtotal
+    }
+    AGENDA_UNIDADES {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED unidade_id FK
+        BIGINT_UNSIGNED produto_id FK
+        BIGINT_UNSIGNED contrato_item_id FK
+        BIGINT_UNSIGNED manutencao_id FK
+        BIGINT_UNSIGNED criado_por FK
+        DATETIME inicio
+        DATETIME fim
+        ENUM status
+        DATETIME devolvida_em
+    }
+    CONTRATO_DOCUMENTOS {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED contrato_id FK
+        BIGINT_UNSIGNED arquivo_id FK
+        BIGINT_UNSIGNED gerado_por FK
+        INT_UNSIGNED versao
+        ENUM tipo
+        DATETIME gerado_em
+    }
+    PARCELAS {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED contrato_id FK
+        INT_UNSIGNED numero
+        DATE competencia
+        DATE vencimento
+        DECIMAL_14_2 valor_original
+        DECIMAL_14_2 acrescimo
+        DECIMAL_14_2 desconto
+        BOOLEAN cancelada
+        VARCHAR_500 observacoes
+    }
+    PAGAMENTOS {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED parcela_id FK
+        BIGINT_UNSIGNED comprovante_arquivo_id FK
+        BIGINT_UNSIGNED registrado_por FK
+        BIGINT_UNSIGNED estornado_por FK
+        DECIMAL_14_2 valor
+        DATETIME pago_em
+        ENUM forma
+        DATETIME estornado_em
+        VARCHAR_500 motivo_estorno
+        DATETIME criado_em
+    }
+
+    MODULOS ||--o{ PERMISSOES : modulo_id
+    CARGOS ||--o{ CARGO_PERMISSOES : cargo_id
+    PERMISSOES ||--o{ CARGO_PERMISSOES : permissao_id
+    CARGOS ||--o{ USUARIOS : cargo_id
+    USUARIOS ||--o{ USUARIO_PERMISSOES : usuario_id
+    PERMISSOES ||--o{ USUARIO_PERMISSOES : permissao_id
+    USUARIOS ||--o{ USUARIO_PERMISSOES : alterado_por
+    USUARIOS ||--o{ SESSOES_USUARIO : usuario_id
+    USUARIOS ||--o{ RECUPERACOES_SENHA : usuario_id
+    USUARIOS ||--o{ ARQUIVOS : enviado_por
+    CONDICOES_PAGAMENTO ||--o{ PESSOAS : condicao_pagamento_id
+    ARQUIVOS o|--o{ PESSOAS : foto_arquivo_id
+    USUARIOS ||--o{ PESSOAS : criado_por
+    PESSOAS ||--o{ ENDERECOS_PESSOA : pessoa_id
+    PESSOAS ||--o{ PESSOA_ANEXOS : pessoa_id
+    ARQUIVOS ||--o{ PESSOA_ANEXOS : arquivo_id
+    ARQUIVOS o|--o{ EMPRESAS : logo_arquivo_id
+    USUARIOS ||--o{ EMPRESAS : atualizado_por
+    EMPRESAS ||--o| PREFERENCIAS_CONTRATO : empresa_id
+    CATEGORIAS ||--o{ PRODUTOS : categoria_id
+    PESSOAS ||--o{ PRODUTOS : fornecedor_id
+    USUARIOS ||--o{ PRODUTOS : criado_por
+    PRODUTOS ||--o{ PRECOS_PRODUTO : produto_id
+    PRODUTOS ||--o{ UNIDADES_FISICAS : produto_id
+    UNIDADES_FISICAS ||--o{ MANUTENCOES : unidade_id
+    USUARIOS o|--o{ MANUTENCOES : responsavel_usuario_id
+    USUARIOS ||--o{ MANUTENCOES : criado_por
+    EMPRESAS ||--o{ CONTRATOS : empresa_id
+    PESSOAS ||--o{ CONTRATOS : cliente_id
+    ENDERECOS_PESSOA ||--o{ CONTRATOS : endereco_entrega_id
+    CONDICOES_PAGAMENTO ||--o{ CONTRATOS : condicao_pagamento_id
+    USUARIOS ||--o{ CONTRATOS : criado_por
+    CONTRATOS ||--o{ CONTRATO_ITENS : contrato_id
+    PRODUTOS ||--o{ CONTRATO_ITENS : produto_id
+    UNIDADES_FISICAS ||--o{ AGENDA_UNIDADES : unidade_id
+    CONTRATO_ITENS o|--o{ AGENDA_UNIDADES : contrato_item_id
+    MANUTENCOES o|--o{ AGENDA_UNIDADES : manutencao_id
+    USUARIOS ||--o{ AGENDA_UNIDADES : criado_por
+    CONTRATOS ||--o{ CONTRATO_DOCUMENTOS : contrato_id
+    ARQUIVOS ||--o| CONTRATO_DOCUMENTOS : arquivo_id
+    USUARIOS ||--o{ CONTRATO_DOCUMENTOS : gerado_por
+    CONTRATOS ||--o{ PARCELAS : contrato_id
+    PARCELAS ||--o{ PAGAMENTOS : parcela_id
+    ARQUIVOS o|--o{ PAGAMENTOS : comprovante_arquivo_id
+    USUARIOS ||--o{ PAGAMENTOS : registrado_por
+    USUARIOS o|--o{ PAGAMENTOS : estornado_por
+    USUARIOS o|--o{ AUDITORIA : usuario_id
+```
 
 ### Notação utilizada no diagrama
 
