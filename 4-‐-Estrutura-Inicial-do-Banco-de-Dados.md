@@ -556,7 +556,7 @@ A tabela abaixo consolida os relacionamentos representados no DER. A cardinalida
 | `principal` | `BOOLEAN` | — | Indica se o endereço é o principal. |
 | `cep` | `VARCHAR(8)` | — | Código de Endereçamento Postal. |
 | `rua` | `VARCHAR(200)` | — | Nome da rua ou logradouro. |
-| `numero` | `VARCHAR(20)` | — | Número sequencial da parcela. |
+| `numero` | `VARCHAR(20)` | — | Número do imóvel no logradouro. |
 | `bairro` | `VARCHAR(100)` | — | Bairro do endereço. |
 | `cidade` | `VARCHAR(100)` | — | Cidade do endereço. |
 | `uf` | `CHAR(2)` | — | Sigla da unidade federativa. |
@@ -578,7 +578,7 @@ A tabela abaixo consolida os relacionamentos representados no DER. A cardinalida
 | `telefone` | `VARCHAR(25)` | — | Número de telefone para contato. |
 | `cep` | `VARCHAR(8)` | — | Código de Endereçamento Postal. |
 | `rua` | `VARCHAR(200)` | — | Nome da rua ou logradouro. |
-| `numero` | `VARCHAR(20)` | — | Número sequencial da parcela. |
+| `numero` | `VARCHAR(20)` | — | Número do imóvel no logradouro. |
 | `bairro` | `VARCHAR(100)` | — | Bairro do endereço. |
 | `cidade` | `VARCHAR(100)` | — | Cidade do endereço. |
 | `uf` | `CHAR(2)` | — | Sigla da unidade federativa. |
