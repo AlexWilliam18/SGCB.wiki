@@ -939,10 +939,3 @@ A cardinalidade é descrita da entidade de origem para a de destino. Quando o re
 | `arquivos` | 1:N | `pagamentos` | Um arquivo pode ser o comprovante de um pagamento. |
 | `usuarios` | 1:N | `pagamentos` | Usuários registram pagamentos e estornos. |
 | `usuarios` | 1:N | `auditoria` | Um usuário pode gerar vários registros de auditoria. |
-
-## Observações
-
-- Esta documentação segue o banco implementado em `database/migrations/001_create_schema_casa_barretto.sql`. Se o banco mudar, atualize esta página junto.
-- Os valores dos campos `ENUM` foram definidos pelo grupo na implementação (o DER original não trazia as opções). Para mudá-los, crie uma nova migração com `ALTER TABLE`.
-- Os campos não foram criados com `NOT NULL`: a obrigatoriedade dos dados é conferida pelo sistema (PHP e formulários) e pelas regras `CHECK` e `UNIQUE` listadas acima.
-- Além das tabelas, o banco tem as views `vw_unidades_fisicas` (contêineres com produto e categoria) e `vw_resumo_parcelas_contratos` (resumo das parcelas por contrato), e a stored procedure `ConsultarUnidadesDisponiveis` (contêineres disponíveis de um produto).
