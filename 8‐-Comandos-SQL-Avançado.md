@@ -6,6 +6,8 @@ Esta página documenta os recursos avançados de SQL do banco `sgcb`: consultas 
  
 1. [View simples](#1-view-simples)
 2. [View complexa](#2-view-complexa)
+3. [Procedure simples](#3-procedure-simples)
+
 ## Antes de começar
  
 - **Arquivos no repositório:** views em `database/views/` e procedures em `database/procedures/`.
@@ -170,5 +172,81 @@ ORDER BY valor_total DESC;
 | 3 | CT-0003 | CONSTRUTORA EXEMPLO LTDA | RASCUNHO | 2026 | 1 | 2000.00 | 2026-12-10 | 2026-12-10 |
  
 No contrato 3, uma das duas parcelas está cancelada, por isso aparece só 1.
+ 
+---
+
+## 3. Procedure simples
+ 
+Uma stored procedure é um bloco de comandos SQL salvo no banco e executado com `CALL`. Esta é a versão mais simples do projeto: recebe só o id do produto (`IN`) e devolve a quantidade encontrada (`OUT`).
+ 
+**Para recriar uma procedure que já existe:** apague antes com `DROP PROCEDURE NomeDaProcedure;` e importe o arquivo de novo.
+ 
+**Arquivo:** `database/procedures/ConsultarUnidadesDisponiveis.sql`
+ 
+### ConsultarUnidadesDisponiveis
+ 
+Recebe o id de um produto (modelo de container), lista os containers desse produto que estão `DISPONIVEL` e devolve a quantidade em um parâmetro de saída.
+ 
+#### Parâmetros
+ 
+| Parâmetro | Tipo | Entrada/Saída | Descrição |
+|---|---|---|---|
+| `codigoProduto` | `BIGINT UNSIGNED` | Entrada (`IN`) | Id do produto pesquisado |
+| `quantidade` | `INT` | Saída (`OUT`) | Total de containers disponíveis |
+ 
+#### Código
+ 
+```sql
+DROP PROCEDURE IF EXISTS ConsultarUnidadesDisponiveis;
+ 
+DELIMITER $$
+ 
+CREATE PROCEDURE ConsultarUnidadesDisponiveis(
+  IN codigoProduto BIGINT UNSIGNED,   -- entrada: id do produto pesquisado
+  OUT quantidade INT                  -- saída: total de containers disponíveis
+)
+BEGIN
+  -- 1) Lista os containers disponíveis do produto informado.
+  SELECT
+    u.id         AS unidade_id,
+    u.codigo     AS codigo_unidade,
+    p.nome       AS produto,
+    u.localidade
+  FROM unidades_fisicas u
+  INNER JOIN produtos p
+  ON p.id = u.produto_id
+  WHERE u.produto_id = codigoProduto
+    AND u.estado_operacional = 'DISPONIVEL';
+ 
+  -- 2) Conta os mesmos containers e guarda o resultado no parâmetro OUT.
+  SELECT COUNT(*)
+  INTO quantidade
+  FROM unidades_fisicas
+  WHERE produto_id = codigoProduto
+    AND estado_operacional = 'DISPONIVEL';
+END $$
+ 
+DELIMITER ;
+```
+ 
+#### Como chamar
+ 
+Execute as duas linhas juntas, na mesma consulta: o `@qtd` só existe na sessão em que o `CALL` foi feito.
+ 
+```sql
+CALL ConsultarUnidadesDisponiveis(1, @qtd);
+SELECT @qtd;
+```
+ 
+#### Exemplo de resultado
+ 
+| unidade_id | codigo_unidade | produto | localidade |
+|---|---|---|---|
+| 1 | CB-001 | Container 20 pés escritório | Pátio Itapira |
+| 3 | CB-003 | Container 20 pés escritório | Pátio Itapira |
+ 
+| @qtd |
+|---|
+| 2 |
  
 ---
