@@ -7,6 +7,7 @@ Esta página documenta os recursos avançados de SQL do banco `sgcb`: consultas 
 1. [View simples](#1-view-simples)
 2. [View complexa](#2-view-complexa)
 3. [Procedure simples](#3-procedure-simples)
+4. [Procedures com parâmetros](#4-procedures-com-parâmetros)
 
 ## Antes de começar
  
