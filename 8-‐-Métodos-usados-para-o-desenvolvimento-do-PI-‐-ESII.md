@@ -2,7 +2,9 @@
 
 Como a locação acontece hoje, com controles manuais. Os números em vermelho marcam os pontos de dificuldade que o SGCB pretende resolver
 
-<img alt="Blank diagram - Page 1 Locação de Containers - Cenário Atual (2)" src="https://github.com/user-attachments/assets/5b231dab-60c6-4f31-9ac8-d3c4e55c2000" />
+<a href="https://github.com/user-attachments/assets/c609d501-8e00-4eed-93ea-fe1e4aacad6d">
+  <img width="100%" alt="Locação de Containers - Cenário Atual" src="https://github.com/user-attachments/assets/c609d501-8e00-4eed-93ea-fe1e4aacad6d" />
+</a>
 
 🔴Pontos de dificuldade do processo atual     Losango com X . decisão exclusiva
 
@@ -20,7 +22,9 @@ Como a locação acontece hoje, com controles manuais. Os números em vermelho m
 
 O mesmo processo com o ssitema implantado. A central mostra o que o SGCB passa a fazer sozinho; as decisões humanas, a entrega, a vistoria e o reparo continuam com as pessoas.
 
-<img alt="Blank diagram - Page 1 Locação de Containers - cenário futuro com o SGCB" src="https://github.com/user-attachments/assets/9168f290-b1a0-4153-8fed-e918710d90a4" />
+<a href="https://github.com/user-attachments/assets/9168f290-b1a0-4153-8fed-e918710d90a4">
+  <img width="100%" alt="Locação de Containers - Cenário futuro com o SGCB" src="https://github.com/user-attachments/assets/9168f290-b1a0-4153-8fed-e918710d90a4" />
+</a>
 
 ### O que muda com o sistema
 
