@@ -250,3 +250,461 @@ SELECT @qtd;
 | 2 |
  
 ---
+## 4. Procedures com parâmetros
+ 
+Procedures que recebem valores na chamada. O código é o mesmo, mas o resultado muda conforme o valor enviado. Os parâmetros usam o prefixo `p_` para não serem confundidos com o nome das colunas.
+ 
+**Arquivo:** `database/procedures/sp_com_parametros.sql`
+ 
+| Procedure | Tipo | O que faz |
+|---|---|---|
+| [BuscarUnidadesPorProdutoEstado](#buscarunidadesporprodutoestado) | Consulta | Lista os containers de um produto em um estado escolhido |
+| [BuscarProdutoPorId](#buscarprodutoporid) | Consulta | Busca um produto pelo id |
+| [BuscarProdutoPorNome](#buscarprodutopornome) | Consulta | Busca um produto pelo nome |
+| [BuscarProdutosPorCategoria](#buscarprodutosporcategoria) | Consulta | Lista os produtos de uma categoria |
+| [ListarProdutosCategoriaPorNome](#listarprodutoscategoriapornome) | Consulta | Lista os produtos de uma categoria em ordem alfabética |
+| [BuscarProdutosPorFaixaValor](#buscarprodutosporfaixavalor) | Consulta | Lista os produtos dentro de uma faixa de valor |
+| [BuscarContratosPorDataInicio](#buscarcontratospordatainicio) | Consulta | Lista os contratos que começam em uma data |
+| [InserirProduto](#inserirproduto) | Cadastro | Cadastra um novo produto |
+| [AtualizarValorProduto](#atualizarvalorproduto) | Alteração | Altera o valor do bem de um produto |
+| [ExcluirProduto](#excluirproduto) | Exclusão | Exclui um produto pelo id |
+ 
+**Containers**
+ 
+### BuscarUnidadesPorProdutoEstado
+ 
+Lista os containers de um produto que estão em um estado específico. Serve, por exemplo, para ver quais containers de um modelo estão disponíveis para alugar, locados ou em manutenção.
+ 
+#### Parâmetros
+ 
+| Parâmetro | Tipo | Descrição |
+|---|---|---|
+| `p_produto_id` | `BIGINT UNSIGNED` | Id do produto |
+| `p_estado` | `VARCHAR(20)` | `DISPONIVEL`, `LOCADA`, `MANUTENCAO` ou `INATIVA` |
+ 
+#### Código
+ 
+```sql
+DELIMITER $$
+CREATE PROCEDURE BuscarUnidadesPorProdutoEstado(
+  IN p_produto_id BIGINT UNSIGNED,
+  IN p_estado     VARCHAR(20)
+)
+BEGIN
+  SELECT *
+  FROM unidades_fisicas
+  WHERE produto_id = p_produto_id
+  AND estado_operacional = p_estado;
+END$$
+DELIMITER ;
+```
+ 
+#### Como chamar
+ 
+```sql
+CALL BuscarUnidadesPorProdutoEstado(1, 'DISPONIVEL');
+CALL BuscarUnidadesPorProdutoEstado(1, 'LOCADA');
+```
+ 
+#### Exemplo de resultado
+ 
+`CALL BuscarUnidadesPorProdutoEstado(1, 'DISPONIVEL');`
+ 
+| id | produto_id | codigo | estado_operacional | localidade |
+|---|---|---|---|---|
+| 1 | 1 | CB-001 | DISPONIVEL | Pátio Itapira |
+| 3 | 1 | CB-003 | DISPONIVEL | Pátio Itapira |
+ 
+---
+ 
+**Produtos**
+ 
+### BuscarProdutoPorId
+ 
+Busca um produto pelo id.
+ 
+#### Parâmetros
+ 
+| Parâmetro | Tipo | Descrição |
+|---|---|---|
+| `p_id` | `BIGINT UNSIGNED` | Id do produto |
+ 
+#### Código
+ 
+```sql
+DELIMITER $$
+CREATE PROCEDURE BuscarProdutoPorId(
+  IN p_id BIGINT UNSIGNED
+)
+BEGIN
+  SELECT *
+  FROM produtos
+  WHERE id = p_id;
+END$$
+DELIMITER ;
+```
+ 
+#### Como chamar
+ 
+```sql
+CALL BuscarProdutoPorId(1);
+```
+ 
+#### Exemplo de resultado
+ 
+| id | categoria_id | codigo | nome | descricao | valor_total_bem | ativo |
+|---|---|---|---|---|---|---|
+| 1 | 1 | C20-ESC | Container 20 pés escritório | Escritório com ar-condicionado | 35000.00 | 1 |
+ 
+Se o id não existir, o resultado vem vazio, sem erro.
+ 
+---
+ 
+### BuscarProdutoPorNome
+ 
+Busca um produto pelo nome completo. A busca não diferencia maiúsculas de minúsculas nem acentos: `'container sanitario'` encontra `Container sanitário`.
+ 
+#### Parâmetros
+ 
+| Parâmetro | Tipo | Descrição |
+|---|---|---|
+| `p_nome` | `VARCHAR(200)` | Nome do produto |
+ 
+#### Código
+ 
+```sql
+DELIMITER $$
+CREATE PROCEDURE BuscarProdutoPorNome(
+  IN p_nome VARCHAR(200)
+)
+BEGIN
+  SELECT *
+  FROM produtos
+  WHERE nome = p_nome;
+END$$
+DELIMITER ;
+```
+ 
+#### Como chamar
+ 
+```sql
+CALL BuscarProdutoPorNome('Container sanitário');
+```
+ 
+#### Exemplo de resultado
+ 
+| id | categoria_id | codigo | nome | descricao | valor_total_bem | ativo |
+|---|---|---|---|---|---|---|
+| 5 | 3 | C10-SAN | Container sanitário | Banheiro com 2 vasos | 18000.00 | 1 |
+ 
+---
+ 
+### BuscarProdutosPorCategoria
+ 
+Lista todos os produtos de uma categoria.
+ 
+#### Parâmetros
+ 
+| Parâmetro | Tipo | Descrição |
+|---|---|---|
+| `p_categoria_id` | `BIGINT UNSIGNED` | Id da categoria |
+ 
+#### Código
+ 
+```sql
+DELIMITER $$
+CREATE PROCEDURE BuscarProdutosPorCategoria(
+  IN p_categoria_id BIGINT UNSIGNED
+)
+BEGIN
+  SELECT *
+  FROM produtos
+  WHERE categoria_id = p_categoria_id;
+END$$
+DELIMITER ;
+```
+ 
+#### Como chamar
+ 
+```sql
+CALL BuscarProdutosPorCategoria(2);
+```
+ 
+#### Exemplo de resultado
+ 
+(categoria 2 = Almoxarifado)
+ 
+| id | categoria_id | codigo | nome | descricao | valor_total_bem | ativo |
+|---|---|---|---|---|---|---|
+| 3 | 2 | C20-ALM | Container 20 pés almoxarifado | Depósito de materiais | 22000.00 | 1 |
+| 4 | 2 | C40-ALM | Container 40 pés almoxarifado | Depósito grande | 30000.00 | 1 |
+ 
+---
+ 
+### ListarProdutosCategoriaPorNome
+ 
+Lista os produtos de uma categoria em ordem alfabética de nome.
+ 
+#### Parâmetros
+ 
+| Parâmetro | Tipo | Descrição |
+|---|---|---|
+| `p_categoria_id` | `BIGINT UNSIGNED` | Id da categoria |
+ 
+#### Código
+ 
+```sql
+DELIMITER $$
+CREATE PROCEDURE ListarProdutosCategoriaPorNome(
+  IN p_categoria_id BIGINT UNSIGNED
+)
+BEGIN
+  SELECT *
+  FROM produtos
+  WHERE categoria_id = p_categoria_id
+  ORDER BY nome;
+END$$
+DELIMITER ;
+```
+ 
+#### Como chamar
+ 
+```sql
+CALL ListarProdutosCategoriaPorNome(1);
+```
+ 
+#### Exemplo de resultado
+ 
+(categoria 1 = Escritório)
+ 
+| id | categoria_id | codigo | nome | descricao | valor_total_bem | ativo |
+|---|---|---|---|---|---|---|
+| 1 | 1 | C20-ESC | Container 20 pés escritório | Escritório com ar-condicionado | 35000.00 | 1 |
+| 2 | 1 | C40-ESC | Container 40 pés escritório | Escritório amplo com divisória | 52000.00 | 1 |
+ 
+---
+ 
+### BuscarProdutosPorFaixaValor
+ 
+Lista os produtos cujo valor do bem (`valor_total_bem`) está entre um valor mínimo e um máximo, incluindo os dois limites.
+ 
+#### Parâmetros
+ 
+| Parâmetro | Tipo | Descrição |
+|---|---|---|
+| `p_valor_minimo` | `DECIMAL(14,2)` | Valor mínimo |
+| `p_valor_maximo` | `DECIMAL(14,2)` | Valor máximo |
+ 
+#### Código
+ 
+```sql
+DELIMITER $$
+CREATE PROCEDURE BuscarProdutosPorFaixaValor(
+  IN p_valor_minimo DECIMAL(14,2),
+  IN p_valor_maximo DECIMAL(14,2)
+)
+BEGIN
+  SELECT *
+  FROM produtos
+  WHERE valor_total_bem >= p_valor_minimo
+  AND valor_total_bem <= p_valor_maximo;
+END$$
+DELIMITER ;
+```
+ 
+#### Como chamar
+ 
+```sql
+CALL BuscarProdutosPorFaixaValor(20000.00, 40000.00);
+```
+ 
+#### Exemplo de resultado
+ 
+| id | categoria_id | codigo | nome | descricao | valor_total_bem | ativo |
+|---|---|---|---|---|---|---|
+| 1 | 1 | C20-ESC | Container 20 pés escritório | Escritório com ar-condicionado | 35000.00 | 1 |
+| 3 | 2 | C20-ALM | Container 20 pés almoxarifado | Depósito de materiais | 22000.00 | 1 |
+| 4 | 2 | C40-ALM | Container 40 pés almoxarifado | Depósito grande | 30000.00 | 1 |
+ 
+---
+ 
+### InserirProduto
+ 
+Cadastra um novo produto, já como ativo.
+ 
+#### Parâmetros
+ 
+| Parâmetro | Tipo | Descrição |
+|---|---|---|
+| `p_categoria_id` | `BIGINT UNSIGNED` | Id da categoria (precisa existir) |
+| `p_codigo` | `VARCHAR(40)` | Código do produto (não pode repetir) |
+| `p_nome` | `VARCHAR(200)` | Nome do produto |
+| `p_descricao` | `VARCHAR(500)` | Descrição |
+| `p_valor_total_bem` | `DECIMAL(14,2)` | Valor do bem (não pode ser negativo) |
+ 
+#### Código
+ 
+```sql
+DELIMITER $$
+CREATE PROCEDURE InserirProduto(
+  IN p_categoria_id    BIGINT UNSIGNED,
+  IN p_codigo          VARCHAR(40),
+  IN p_nome            VARCHAR(200),
+  IN p_descricao       VARCHAR(500),
+  IN p_valor_total_bem DECIMAL(14,2)
+)
+BEGIN
+  INSERT INTO produtos(
+    categoria_id,
+    codigo,
+    nome,
+    descricao,
+    valor_total_bem,
+    ativo
+  )
+  VALUES(
+    p_categoria_id,
+    p_codigo,
+    p_nome,
+    p_descricao,
+    p_valor_total_bem,
+    TRUE
+  );
+END$$
+DELIMITER ;
+```
+ 
+#### Como chamar
+ 
+```sql
+CALL InserirProduto(1, 'C10-ESC', 'Container 10 pés escritório', 'Escritório compacto', 28000.00);
+```
+ 
+#### Resultado esperado
+ 
+não retorna tabela. O produto passa a existir e pode ser conferido com `CALL BuscarProdutoPorNome('Container 10 pés escritório');`.
+ 
+| id | categoria_id | codigo | nome | descricao | valor_total_bem | ativo |
+|---|---|---|---|---|---|---|
+| 6 | 1 | C10-ESC | Container 10 pés escritório | Escritório compacto | 28000.00 | 1 |
+ 
+Se o código já existir, o banco recusa o cadastro (código duplicado). Se a categoria não existir, o banco também recusa.
+ 
+---
+ 
+### AtualizarValorProduto
+ 
+Altera o valor do bem (`valor_total_bem`) de um produto.
+ 
+#### Parâmetros
+ 
+| Parâmetro | Tipo | Descrição |
+|---|---|---|
+| `p_id` | `BIGINT UNSIGNED` | Id do produto |
+| `p_valor_total_bem` | `DECIMAL(14,2)` | Novo valor |
+ 
+#### Código
+ 
+```sql
+DELIMITER $$
+CREATE PROCEDURE AtualizarValorProduto(
+  IN p_id              BIGINT UNSIGNED,
+  IN p_valor_total_bem DECIMAL(14,2)
+)
+BEGIN
+  UPDATE produtos
+  SET valor_total_bem = p_valor_total_bem
+  WHERE id = p_id;
+END$$
+DELIMITER ;
+```
+ 
+#### Como chamar
+ 
+```sql
+CALL AtualizarValorProduto(1, 37000.00);
+```
+ 
+#### Resultado esperado
+ 
+não retorna tabela. O valor do produto 1 passa de 35000.00 para 37000.00 (confira com `CALL BuscarProdutoPorId(1);`). Se o id não existir, nada é alterado e não há erro.
+ 
+---
+ 
+### ExcluirProduto
+ 
+Exclui um produto pelo id.
+ 
+#### Parâmetros
+ 
+| Parâmetro | Tipo | Descrição |
+|---|---|---|
+| `p_id` | `BIGINT UNSIGNED` | Id do produto |
+ 
+#### Código
+ 
+```sql
+DELIMITER $$
+CREATE PROCEDURE ExcluirProduto(
+  IN p_id BIGINT UNSIGNED
+)
+BEGIN
+  DELETE FROM produtos
+  WHERE id = p_id;
+END$$
+DELIMITER ;
+```
+ 
+#### Como chamar
+ 
+```sql
+CALL ExcluirProduto(6);
+```
+ 
+#### Resultado esperado
+ 
+não retorna tabela. O produto deixa de existir (`CALL BuscarProdutoPorId(6);` volta vazio).
+ 
+> Se o produto tiver containers cadastrados em `unidades_fisicas`, o banco **bloqueia** a exclusão (erro 1451, chave estrangeira). Isso evita containers sem produto.
+ 
+---
+ 
+**Contratos**
+ 
+### BuscarContratosPorDataInicio
+ 
+Lista os contratos que começam na data informada.
+ 
+#### Parâmetros
+ 
+| Parâmetro | Tipo | Descrição |
+|---|---|---|
+| `p_data` | `DATE` | Data de início, no formato `'AAAA-MM-DD'` |
+ 
+#### Código
+ 
+```sql
+DELIMITER $$
+CREATE PROCEDURE BuscarContratosPorDataInicio(
+  IN p_data DATE
+)
+BEGIN
+  SELECT *
+  FROM contratos
+  WHERE data_inicio = p_data;
+END$$
+DELIMITER ;
+```
+ 
+#### Como chamar
+ 
+```sql
+CALL BuscarContratosPorDataInicio('2026-11-01');
+```
+ 
+#### Exemplo de resultado
+ 
+| id | cliente_id | numero_locacao | numero_contrato | data_emissao | data_inicio | data_fim | status | numero_parcelas |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | LOC-0001 | CT-0001 | 2026-10-20 | 2026-11-01 | 2027-01-31 | ATIVO | 3 |
+| 2 | 1 | LOC-0002 | CT-0002 | 2026-10-20 | 2026-11-01 | 2026-11-30 | ATIVO | 1 |
