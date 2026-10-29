@@ -20,7 +20,7 @@ Como a locação acontece hoje, com controles manuais. Os números em vermelho m
 
 ## Cenário futuro: locação de containers com o SGCB
 
-O mesmo processo com o ssitema implantado. A central mostra o que o SGCB passa a fazer sozinho; as decisões humanas, a entrega, a vistoria e o reparo continuam com as pessoas.
+O mesmo processo com o sistema implantado. A central mostra o que o SGCB passa a fazer sozinho; as decisões humanas, a entrega, a vistoria e o reparo continuam com as pessoas.
 
 <a href="https://github.com/user-attachments/assets/9168f290-b1a0-4153-8fed-e918710d90a4">
   <img width="100%" alt="Locação de Containers - Cenário futuro com o SGCB" src="https://github.com/user-attachments/assets/9168f290-b1a0-4153-8fed-e918710d90a4" />
@@ -51,7 +51,7 @@ O mesmo processo com o ssitema implantado. A central mostra o que o SGCB passa a
 ### Premissas usadas no cenário atual 
 Pontos assumidos para modelar o processo de hoje. Confirmar com a Casas Barreto e ajustar o diagrama se algum for diferente.
 
- - A casas Barreto recebe peddos por telefone ou WhatsApp.
+ - A casas Barreto recebe pedidos por telefone ou WhatsApp.
  - O controle atual de pedidos e containers é feito em caderno ou planilha.
  - Os contratos hoje são feitos em papel.
  - Pátio (entrega, vistoria, reparo) e financeiro são funções separadas do atendimento. Se for a mesma pessoa, as lanes se juntam.
