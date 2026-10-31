@@ -22,7 +22,7 @@ A Viabilidade Operacional avalia o conhecimento necessário para construir o pro
 | --- | --- | --- |
 | **VSCode** | Configuração de ambiente de desenvolvimento, uso de extensões (PHP Intelephense, GitLens, formatadores), depuração de código (Xdebug) e atalhos de produtividade. | Ambiente para escrita e edição do código. |
 | **MySQL** | Modelagem relacional de dados, normalização (1FN a 3FN), chaves primárias/estrangeiras, escrita de queries SQL (DML/DDL), índices e integridade referencial. | Armazenamento do banco de dados do sistema. |
-| **PHP 8.3+** | Programação Orientada a Objetos (POO), arquitetura MVC, recursos modernos do PHP 8.3 (tipagem estrita, *readonly*, *match*), PDO com *prepared statements*, manipulação de sessões e geração de PDFs. | Lógica do back-end e regras de negócio. |
+| **PHP 8.5** | Programação Orientada a Objetos (POO), arquitetura MVC, recursos modernos do PHP 8.5 (tipagem estrita, *readonly*, *match*), PDO com *prepared statements*, manipulação de sessões e geração de PDFs. | Lógica do back-end e regras de negócio. |
 | **JavaScript** | Manipulação da DOM, consumo de APIs/rotas via Fetch API/AJAX, manipulação de eventos, máscaras de *input* e lógica assíncrona. | Interatividade da tela e validações em tempo real. |
 | **HTML5** | Estruturação semântica de páginas, formulários com tipos e atributos nativos, boas práticas de acessibilidade e organização de templates. | Estrutura e esqueleto das páginas. |
 | **CSS3** | Box model, Flexbox, CSS Grid, media queries para responsividade, tipografia e estilização de regras específicas para impressão (`@media print`). | Estilização visual e design da interface. |
