@@ -1,5 +1,7 @@
 ## 1. Diagrama de Classes — Controle de Acesso e Usuários
 
+O Módulo de Controle de Acesso e Usuários estabelece a fundação de segurança da aplicação, gerindo de forma granular a autenticação, a hierarquia de papéis corporativos (cargos) e as permissões associadas a cada subsistema. Ele garante a integridade operacional por meio do controlo de sessões ativas, recuperação segura de credenciais e uma trilha de auditoria detalhada que rastreia todas as transações críticas executadas pelos utilizadores.
+
 ```mermaid
 ---
 config:
@@ -133,6 +135,8 @@ Este módulo abrange a autenticação, a estrutura hierárquica de papéis, as p
 ---
 
 ## 2. Diagrama de Classes — Gestão de Alocação de Containers
+
+O Módulo Operacional e Financeiro centraliza a essência do negócio de locação de contentores, integrando o cadastro de clientes e fornecedores, a gestão do inventário de unidades físicas e o ciclo completo de contratos. Ele automatiza desde a definição de preços por periodicidade e agendamentos de manutenção até a geração de títulos de contas a receber (parcelas) e baixas financeiras, assegurando total rastreabilidade comercial e operacional.
 
 ```mermaid
 ---
@@ -466,7 +470,7 @@ erDiagram
     MANUTENCAO o|--o{ AGENDA_UNIDADE : "bloqueia"
 ```
 
-## 2.2 Módulo de Gestão de Alocação de Contentores (Operacional e Financeiro)
+## 2.1 Módulo de Gestão de Alocação de Contentores (Operacional e Financeiro)
 
 Este módulo gere todo o ciclo de vida comercial, inventário físico de contentores, ordens de serviço, contratos de locação e contas a receber.
 
