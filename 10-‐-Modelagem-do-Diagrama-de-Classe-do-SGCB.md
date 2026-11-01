@@ -1,4 +1,4 @@
-## Diagrama de Classes — Controle de Acesso e Usuários
+## 1. Diagrama de Classes — Controle de Acesso e Usuários
 
 ```mermaid
 ---
@@ -116,7 +116,7 @@ erDiagram
 ```
 
 
-## Parte 1: Módulo de Controlo de Acesso e Utilizadores
+## 1.1 Módulo de Controlo de Acesso e Utilizadores
 
 Este módulo abrange a autenticação, a estrutura hierárquica de papéis, as permissões granulares e o registo de auditoria do sistema.
 
@@ -132,7 +132,7 @@ Este módulo abrange a autenticação, a estrutura hierárquica de papéis, as p
 
 ---
 
-## Diagrama de Classes — Gestão de Alocação de Containers
+## 2. Diagrama de Classes — Gestão de Alocação de Containers
 
 ```mermaid
 ---
@@ -466,7 +466,7 @@ erDiagram
     MANUTENCAO o|--o{ AGENDA_UNIDADE : "bloqueia"
 ```
 
-## Parte 2: Módulo de Gestão de Alocação de Contentores (Operacional e Financeiro)
+## 2.2 Módulo de Gestão de Alocação de Contentores (Operacional e Financeiro)
 
 Este módulo gere todo o ciclo de vida comercial, inventário físico de contentores, ordens de serviço, contratos de locação e contas a receber.
 
@@ -485,7 +485,7 @@ Este módulo gere todo o ciclo de vida comercial, inventário físico de content
 * `PARCELA` e `PAGAMENTO`: Controlo de faturas, contas a receber e baixas bancárias.
 
 
-### Notação utilizada
+### 3. Notação utilizada
 
 | Símbolo/termo | Significado | Como interpretar |
 |---|---|---|
@@ -500,7 +500,7 @@ Este módulo gere todo o ciclo de vida comercial, inventário físico de content
 | `N:N` | Muitos para muitos | Associação múltipla bidirecional entre duas entidades. |
 | `—` na coluna Chave | Atributo comum | O campo não é identificador nem restrição única. |
 
-### Tipos de dados utilizados
+### 4. Tipos de dados utilizados
 
 | Tipo | Descrição / Onde é usado |
 |---|---|
