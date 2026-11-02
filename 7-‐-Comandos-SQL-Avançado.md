@@ -251,24 +251,53 @@ SELECT @qtd;
 | 2 |
  
 ---
-## 4. Procedures com parâmetros
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h2>4. Procedures com parâmetros</h2>
+<p>Procedures que recebem valores na chamada. O código é o mesmo, mas o resultado muda conforme o valor enviado. Os parâmetros usam o prefixo <code>p_</code> para não serem confundidos com o nome das colunas.</p>
+<p><strong>Arquivo:</strong> <code>database/procedures/sp_com_parametros.sql</code></p>
+<p><strong>Dados usados nos testes:</strong> seed do projeto (<code>database/seeds</code>), com os produtos de id 16 a 20 e as categorias 15 (Escritório), 16 (Almoxarifado), 17 (Sanitário) e 18 (Refrigerado). Os resultados abaixo foram obtidos no phpMyAdmin com esses dados. Em um banco carregado do zero os ids podem ser outros; confira com <code>SELECT id, categoria_id, codigo, nome FROM produtos;</code>.</p>
+<blockquote>
+<p><code>CALL</code> de <code>INSERT</code>, <code>UPDATE</code> ou <code>DELETE</code> não devolve tabela: o phpMyAdmin mostra "O MySQL retornou um conjunto vazio". Isso indica que o comando rodou sem erro; o resultado é conferido com uma consulta.</p>
+</blockquote>
+
+Procedure | Tipo | O que faz
+-- | -- | --
+BuscarUnidadesPorProdutoEstado | Consulta | Lista os containers de um produto em um estado escolhido
+BuscarProdutoPorId | Consulta | Busca um produto pelo id
+BuscarProdutoPorNome | Consulta | Busca um produto pelo nome
+BuscarProdutosPorCategoria | Consulta | Lista os produtos de uma categoria
+ListarProdutosCategoriaPorNome | Consulta | Lista os produtos de uma categoria em ordem alfabética
+BuscarProdutosPorFaixaValor | Consulta | Lista os produtos dentro de uma faixa de valor
+BuscarContratosPorDataInicio | Consulta | Lista os contratos que começam em uma data
+InserirProduto | Cadastro | Cadastra um novo produto
+AtualizarValorProduto | Alteração | Altera o valor do bem de um produto
+ExcluirProduto | Exclusão | Exclui um produto pelo id
+
+</body></html><!--EndFragment-->
+</body>
+</html>## 4. Procedures com parâmetros
  
 Procedures que recebem valores na chamada. O código é o mesmo, mas o resultado muda conforme o valor enviado. Os parâmetros usam o prefixo `p_` para não serem confundidos com o nome das colunas.
  
 **Arquivo:** `database/procedures/sp_com_parametros.sql`
+
+**Dados usados nos testes:** seed do projeto (`database/seeds`), com os produtos de id 16 a 20 e as categorias 15 (Escritório), 16 (Almoxarifado), 17 (Sanitário) e 18 (Refrigerado). Os resultados abaixo foram obtidos no phpMyAdmin com esses dados. Em um banco carregado do zero os ids podem ser outros; confira com `SELECT id, categoria_id, codigo, nome FROM produtos;`.
+
+> `CALL` de `INSERT`, `UPDATE` ou `DELETE` não devolve tabela: o phpMyAdmin mostra "O MySQL retornou um conjunto vazio". Isso indica que o comando rodou sem erro; o resultado é conferido com uma consulta.
  
 | Procedure | Tipo | O que faz |
 |---|---|---|
-| [BuscarUnidadesPorProdutoEstado](#buscarunidadesporprodutoestado) | Consulta | Lista os containers de um produto em um estado escolhido |
-| [BuscarProdutoPorId](#buscarprodutoporid) | Consulta | Busca um produto pelo id |
-| [BuscarProdutoPorNome](#buscarprodutopornome) | Consulta | Busca um produto pelo nome |
-| [BuscarProdutosPorCategoria](#buscarprodutosporcategoria) | Consulta | Lista os produtos de uma categoria |
-| [ListarProdutosCategoriaPorNome](#listarprodutoscategoriapornome) | Consulta | Lista os produtos de uma categoria em ordem alfabética |
-| [BuscarProdutosPorFaixaValor](#buscarprodutosporfaixavalor) | Consulta | Lista os produtos dentro de uma faixa de valor |
-| [BuscarContratosPorDataInicio](#buscarcontratospordatainicio) | Consulta | Lista os contratos que começam em uma data |
-| [InserirProduto](#inserirproduto) | Cadastro | Cadastra um novo produto |
-| [AtualizarValorProduto](#atualizarvalorproduto) | Alteração | Altera o valor do bem de um produto |
-| [ExcluirProduto](#excluirproduto) | Exclusão | Exclui um produto pelo id |
+| [[BuscarUnidadesPorProdutoEstado](https://claude.ai/chat/8c665a6b-50e8-4d31-80b3-157f14e3bf53#buscarunidadesporprodutoestado)](#buscarunidadesporprodutoestado) | Consulta | Lista os containers de um produto em um estado escolhido |
+| [[BuscarProdutoPorId](https://claude.ai/chat/8c665a6b-50e8-4d31-80b3-157f14e3bf53#buscarprodutoporid)](#buscarprodutoporid) | Consulta | Busca um produto pelo id |
+| [[BuscarProdutoPorNome](https://claude.ai/chat/8c665a6b-50e8-4d31-80b3-157f14e3bf53#buscarprodutopornome)](#buscarprodutopornome) | Consulta | Busca um produto pelo nome |
+| [[BuscarProdutosPorCategoria](https://claude.ai/chat/8c665a6b-50e8-4d31-80b3-157f14e3bf53#buscarprodutosporcategoria)](#buscarprodutosporcategoria) | Consulta | Lista os produtos de uma categoria |
+| [[ListarProdutosCategoriaPorNome](https://claude.ai/chat/8c665a6b-50e8-4d31-80b3-157f14e3bf53#listarprodutoscategoriapornome)](#listarprodutoscategoriapornome) | Consulta | Lista os produtos de uma categoria em ordem alfabética |
+| [[BuscarProdutosPorFaixaValor](https://claude.ai/chat/8c665a6b-50e8-4d31-80b3-157f14e3bf53#buscarprodutosporfaixavalor)](#buscarprodutosporfaixavalor) | Consulta | Lista os produtos dentro de uma faixa de valor |
+| [[BuscarContratosPorDataInicio](https://claude.ai/chat/8c665a6b-50e8-4d31-80b3-157f14e3bf53#buscarcontratospordatainicio)](#buscarcontratospordatainicio) | Consulta | Lista os contratos que começam em uma data |
+| [[InserirProduto](https://claude.ai/chat/8c665a6b-50e8-4d31-80b3-157f14e3bf53#inserirproduto)](#inserirproduto) | Cadastro | Cadastra um novo produto |
+| [[AtualizarValorProduto](https://claude.ai/chat/8c665a6b-50e8-4d31-80b3-157f14e3bf53#atualizarvalorproduto)](#atualizarvalorproduto) | Alteração | Altera o valor do bem de um produto |
+| [[ExcluirProduto](https://claude.ai/chat/8c665a6b-50e8-4d31-80b3-157f14e3bf53#excluirproduto)](#excluirproduto) | Exclusão | Exclui um produto pelo id |
  
 **Containers**
  
@@ -303,18 +332,18 @@ DELIMITER ;
 #### Como chamar
  
 ```sql
-CALL BuscarUnidadesPorProdutoEstado(1, 'DISPONIVEL');
-CALL BuscarUnidadesPorProdutoEstado(1, 'LOCADA');
+CALL BuscarUnidadesPorProdutoEstado(16, 'DISPONIVEL');
+CALL BuscarUnidadesPorProdutoEstado(16, 'LOCADA');
 ```
  
-#### Exemplo de resultado
+#### Resultado no teste
  
-`CALL BuscarUnidadesPorProdutoEstado(1, 'DISPONIVEL');`
+`CALL BuscarUnidadesPorProdutoEstado(16, 'DISPONIVEL');`
  
 | id | produto_id | codigo | estado_operacional | localidade |
 |---|---|---|---|---|
-| 1 | 1 | CB-001 | DISPONIVEL | Pátio Itapira |
-| 3 | 1 | CB-003 | DISPONIVEL | Pátio Itapira |
+| 68 | 16 | C20-ESC-005 | DISPONIVEL | Pátio Jacareí |
+| 69 | 16 | C20-ESC-006 | DISPONIVEL | Pátio Jacareí |
  
 ---
  
@@ -348,14 +377,14 @@ DELIMITER ;
 #### Como chamar
  
 ```sql
-CALL BuscarProdutoPorId(1);
+CALL BuscarProdutoPorId(16);
 ```
  
-#### Exemplo de resultado
+#### Resultado no teste
  
-| id | categoria_id | codigo | nome | descricao | valor_total_bem | ativo |
-|---|---|---|---|---|---|---|
-| 1 | 1 | C20-ESC | Container 20 pés escritório | Escritório com ar-condicionado | 35000.00 | 1 |
+| id | categoria_id | codigo | nome | valor_total_bem | ativo |
+|---|---|---|---|---|---|
+| 16 | 15 | C20-ESC | Contêiner Escritório 20 pés | 38000.00 | 1 |
  
 Se o id não existir, o resultado vem vazio, sem erro.
  
@@ -363,7 +392,7 @@ Se o id não existir, o resultado vem vazio, sem erro.
  
 ### BuscarProdutoPorNome
  
-Busca um produto pelo nome completo. A busca não diferencia maiúsculas de minúsculas nem acentos: `'container sanitario'` encontra `Container sanitário`.
+Busca um produto pelo nome completo. A busca não diferencia maiúsculas de minúsculas nem acentos: `'contêiner escritório 20 pés'` encontra `Contêiner Escritório 20 pés`. O texto precisa ser o nome completo.
  
 #### Parâmetros
  
@@ -389,14 +418,14 @@ DELIMITER ;
 #### Como chamar
  
 ```sql
-CALL BuscarProdutoPorNome('Container sanitário');
+CALL BuscarProdutoPorNome('Contêiner Escritório 20 pés');
 ```
  
-#### Exemplo de resultado
+#### Resultado no teste
  
-| id | categoria_id | codigo | nome | descricao | valor_total_bem | ativo |
-|---|---|---|---|---|---|---|
-| 5 | 3 | C10-SAN | Container sanitário | Banheiro com 2 vasos | 18000.00 | 1 |
+| id | categoria_id | codigo | nome | valor_total_bem | ativo |
+|---|---|---|---|---|---|
+| 16 | 15 | C20-ESC | Contêiner Escritório 20 pés | 38000.00 | 1 |
  
 ---
  
@@ -428,17 +457,17 @@ DELIMITER ;
 #### Como chamar
  
 ```sql
-CALL BuscarProdutosPorCategoria(2);
+CALL BuscarProdutosPorCategoria(15);
 ```
  
-#### Exemplo de resultado
+#### Resultado no teste
  
-(categoria 2 = Almoxarifado)
+(categoria 15 = Escritório)
  
-| id | categoria_id | codigo | nome | descricao | valor_total_bem | ativo |
-|---|---|---|---|---|---|---|
-| 3 | 2 | C20-ALM | Container 20 pés almoxarifado | Depósito de materiais | 22000.00 | 1 |
-| 4 | 2 | C40-ALM | Container 40 pés almoxarifado | Depósito grande | 30000.00 | 1 |
+| id | categoria_id | codigo | nome | valor_total_bem | ativo |
+|---|---|---|---|---|---|
+| 16 | 15 | C20-ESC | Contêiner Escritório 20 pés | 38000.00 | 1 |
+| 17 | 15 | C10-ESC | Contêiner Escritório 10 pés | 24000.00 | 1 |
  
 ---
  
@@ -471,17 +500,20 @@ DELIMITER ;
 #### Como chamar
  
 ```sql
-CALL ListarProdutosCategoriaPorNome(1);
+CALL ListarProdutosCategoriaPorNome(15);
 ```
  
-#### Exemplo de resultado
+#### Resultado no teste
  
-(categoria 1 = Escritório)
+(categoria 15 = Escritório)
  
-| id | categoria_id | codigo | nome | descricao | valor_total_bem | ativo |
-|---|---|---|---|---|---|---|
-| 1 | 1 | C20-ESC | Container 20 pés escritório | Escritório com ar-condicionado | 35000.00 | 1 |
-| 2 | 1 | C40-ESC | Container 40 pés escritório | Escritório amplo com divisória | 52000.00 | 1 |
+| id | categoria_id | codigo | nome | valor_total_bem | ativo |
+|---|---|---|---|---|---|
+| 17 | 15 | C10-ESC | Contêiner Escritório 10 pés | 24000.00 | 1 |
+| 23 | 15 | C12-ESC | Contêiner Escritório 12 pés | 28000.00 | 1 |
+| 16 | 15 | C20-ESC | Contêiner Escritório 20 pés | 40000.00 | 1 |
+
+A ordem segue o nome (10, 12, 20 pés), e não o id (17, 23, 16).
  
 ---
  
@@ -519,13 +551,16 @@ DELIMITER ;
 CALL BuscarProdutosPorFaixaValor(20000.00, 40000.00);
 ```
  
-#### Exemplo de resultado
+#### Resultado no teste
  
-| id | categoria_id | codigo | nome | descricao | valor_total_bem | ativo |
-|---|---|---|---|---|---|---|
-| 1 | 1 | C20-ESC | Container 20 pés escritório | Escritório com ar-condicionado | 35000.00 | 1 |
-| 3 | 2 | C20-ALM | Container 20 pés almoxarifado | Depósito de materiais | 22000.00 | 1 |
-| 4 | 2 | C40-ALM | Container 40 pés almoxarifado | Depósito grande | 30000.00 | 1 |
+| id | categoria_id | codigo | nome | valor_total_bem | ativo |
+|---|---|---|---|---|---|
+| 16 | 15 | C20-ESC | Contêiner Escritório 20 pés | 40000.00 | 1 |
+| 17 | 15 | C10-ESC | Contêiner Escritório 10 pés | 24000.00 | 1 |
+| 19 | 17 | C20-SAN | Contêiner Sanitário 20 pés | 30000.00 | 1 |
+| 23 | 15 | C12-ESC | Contêiner Escritório 12 pés | 28000.00 | 1 |
+
+O produto 16 aparece porque o `<=` inclui o limite de 40000.00. Os produtos 18 (52000.00) e 20 (120000.00) ficam de fora.
  
 ---
  
@@ -578,18 +613,21 @@ DELIMITER ;
 #### Como chamar
  
 ```sql
-CALL InserirProduto(1, 'C10-ESC', 'Container 10 pés escritório', 'Escritório compacto', 28000.00);
+CALL InserirProduto(15, 'C12-ESC', 'Contêiner Escritório 12 pés', 'Escritório compacto para obra', 28000.00);
+CALL InserirProduto(18, 'C20-REF', 'Contêiner Refrigerado 20 pés', 'Câmara fria para alimentos', 85000.00);
 ```
  
 #### Resultado esperado
  
-não retorna tabela. O produto passa a existir e pode ser conferido com `CALL BuscarProdutoPorNome('Container 10 pés escritório');`.
+Não retorna tabela. O produto passa a existir e pode ser conferido com `SELECT id FROM produtos WHERE codigo = 'C12-ESC';` (no teste, retornou o id 23).
  
-| id | categoria_id | codigo | nome | descricao | valor_total_bem | ativo |
-|---|---|---|---|---|---|---|
-| 6 | 1 | C10-ESC | Container 10 pés escritório | Escritório compacto | 28000.00 | 1 |
- 
-Se o código já existir, o banco recusa o cadastro (código duplicado). Se a categoria não existir, o banco também recusa.
+| id | categoria_id | codigo | nome | valor_total_bem | ativo |
+|---|---|---|---|---|---|
+| 23 | 15 | C12-ESC | Contêiner Escritório 12 pés | 28000.00 | 1 |
+
+Os campos que a procedure não recebe (`fornecedor_id`, `criado_por`, limites de estoque e `criado_em`) ficam `NULL`.
+
+Se o código já existir, o banco recusa o cadastro com o erro **#1062** (entrada duplicada para a chave `codigo`), porque a coluna é `UNIQUE`; isso foi confirmado no teste com o código `TESTE-EXC`. Se a categoria não existir, o banco também recusa (chave estrangeira).
  
 ---
  
@@ -623,12 +661,13 @@ DELIMITER ;
 #### Como chamar
  
 ```sql
-CALL AtualizarValorProduto(1, 37000.00);
+CALL AtualizarValorProduto(16, 40000.00);
+CALL AtualizarValorProduto(19, 34000.00);
 ```
  
 #### Resultado esperado
  
-não retorna tabela. O valor do produto 1 passa de 35000.00 para 37000.00 (confira com `CALL BuscarProdutoPorId(1);`). Se o id não existir, nada é alterado e não há erro.
+Não retorna tabela. Nos testes, o produto 16 passou de 38000.00 para 40000.00 e o produto 19 passou de 32000.00 para 34000.00, conferidos com `CALL BuscarProdutoPorId(19);` antes e depois da alteração. Só a coluna `valor_total_bem` muda. Se o id não existir, nada é alterado e não há erro.
  
 ---
  
@@ -659,12 +698,12 @@ DELIMITER ;
 #### Como chamar
  
 ```sql
-CALL ExcluirProduto(6);
+CALL ExcluirProduto(26);
 ```
  
 #### Resultado esperado
  
-não retorna tabela. O produto deixa de existir (`CALL BuscarProdutoPorId(6);` volta vazio).
+Não retorna tabela. O produto de teste 26 foi excluído sem erro e deixa de existir (`CALL BuscarProdutoPorId(26);` volta vazio).
  
 > Se o produto tiver containers cadastrados em `unidades_fisicas`, o banco **bloqueia** a exclusão (erro 1451, chave estrangeira). Isso evita containers sem produto.
  
@@ -703,9 +742,8 @@ DELIMITER ;
 CALL BuscarContratosPorDataInicio('2026-11-01');
 ```
  
-#### Exemplo de resultado
+#### Resultado no teste
  
-| id | cliente_id | numero_locacao | numero_contrato | data_emissao | data_inicio | data_fim | status | numero_parcelas |
+| id | cliente_id | numero_locacao | numero_contrato | data_emissao | data_inicio | data_fim | periodicidade | status |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 1 | LOC-0001 | CT-0001 | 2026-10-20 | 2026-11-01 | 2027-01-31 | ATIVO | 3 |
-| 2 | 1 | LOC-0002 | CT-0002 | 2026-10-20 | 2026-11-01 | 2026-11-30 | ATIVO | 1 |
+| 43 | 39 | LOC-000009 | CT-000009 | 2026-11-01 | 2026-11-01 | 2026-11-15 | DIARIA | ATIVO |
