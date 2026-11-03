@@ -1,4 +1,4 @@
-# Comandos SQL Avançado
+## 7 - Comandos SQL Avançado
  
 Esta página documenta os recursos avançados de SQL do banco `sgcb`: consultas salvas (views) e blocos de comandos salvos no banco (stored procedures). Cada item traz o que faz, o código, como usar e um exemplo do resultado esperado.
  
