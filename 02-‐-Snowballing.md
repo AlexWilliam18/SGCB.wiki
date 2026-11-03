@@ -1,4 +1,4 @@
-# 2 - Snowballing
+## 2 - Snowballing
 
 ## Snowballing
 O snowballing na pesquisa de artigos científicos é uma técnica de busca de literatura onde você usa um artigo altamente relevante (chamado de artigo "semente") para encontrar outros trabalhos conectados a ele.
