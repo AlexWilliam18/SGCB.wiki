@@ -1,4 +1,6 @@
-# Documentação das tabelas — Casa Barretto
+## 4 - Estrutura do Banco de Dados
+
+## Documentação das tabelas — Casa Barretto
 
 Documentação do banco de dados **`sgcb`**, conforme foi implementado no arquivo `database/migrations/001_create_schema_casa_barretto.sql` (27 tabelas), a partir do DER `Casa_Barretto_DER.drawio`. `PK` indica chave primária, `FK` indica chave estrangeira e `UK` indica campo único (`UNIQUE`, não aceita valores repetidos).
 
