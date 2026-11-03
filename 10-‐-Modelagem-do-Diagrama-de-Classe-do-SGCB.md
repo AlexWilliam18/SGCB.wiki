@@ -1,6 +1,6 @@
 ## 1. Diagrama de Classes — Controle de Acesso e Usuários
 
-O Módulo de Controle de Acesso e Usuários estabelece a fundação de segurança da aplicação, gerindo de forma granular a autenticação, a hierarquia de papéis corporativos (cargos) e as permissões associadas a cada subsistema. Ele garante a integridade operacional por meio do controlo de sessões ativas, recuperação segura de credenciais e uma trilha de auditoria detalhada que rastreia todas as transações críticas executadas pelos utilizadores.
+O Módulo de Controle de Acesso e Usuários estabelece a fundação de segurança da aplicação, gerindo de forma granular a autenticação, a hierarquia de papéis corporativos (cargos) e as permissões associadas a cada subsistema. Ele garante a integridade operacional por meio do controle de sessões ativas, recuperação segura de credenciais e uma trilha de auditoria detalhada que rastreia todas as transações críticas executadas pelos utilizadores.
 
 ```mermaid
 ---
@@ -118,7 +118,7 @@ erDiagram
 ```
 
 
-## 1.1 Módulo de Controlo de Acesso e Utilizadores
+## 1.1 Módulo de Controle de Acesso e Utilizadores
 
 Este módulo abrange a autenticação, a estrutura hierárquica de papéis, as permissões granulares e o registo de auditoria do sistema.
 
@@ -128,7 +128,7 @@ Este módulo abrange a autenticação, a estrutura hierárquica de papéis, as p
 * `PERMISSAO`: Operações e ações específicas dentro de cada módulo.
 * `USUARIO`: Colaboradores registados com credenciais de acesso.
 * `USUARIO_PERMISSAO`: Exceções e customizações individuais de privilégios.
-* `SESSAO_USUARIO`: Controlo de tokens e sessões ativas.
+* `SESSAO_USUARIO`: Controle de tokens e sessões ativas.
 * `RECUPERACAO_SENHA`: Gestão de tokens temporários para redefinição de palavra-passe.
 * `AUDITORIA`: Trilha de registo de transações críticas (Criação, Alteração, Exclusão).
 
@@ -486,7 +486,7 @@ Este módulo gere todo o ciclo de vida comercial, inventário físico de content
 * `CONTRATO` e `CONTRATO_ITEM`: Acordos comerciais de locação e itens alocados.
 * `AGENDA_UNIDADE`: Linha do tempo de ocupação e disponibilidade física dos contentores.
 * `CONTRATO_DOCUMENTO`: Minutas e termos legais em formato PDF.
-* `PARCELA` e `PAGAMENTO`: Controlo de faturas, contas a receber e baixas bancárias.
+* `PARCELA` e `PAGAMENTO`: Controle de faturas, contas a receber e baixas bancárias.
 
 
 ### 3. Notação utilizada
