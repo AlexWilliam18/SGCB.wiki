@@ -1,4 +1,6 @@
-# 1. Project Model Canvas
+## 9 - Modelo Canva do Projeto
+
+## 1. Project Model Canvas
 
 Projeto SGCB (Sistema de Gestão de Containers Barreto)
 EQUIPE - Alex William | Bruno Gabriel | Eduardo Sales | Fabricio Teodoro | Mauro Yida
@@ -134,7 +136,7 @@ Atenção: os valores de custos foram suposições feitas em sala para fins de e
 - Ar-Condicionado | R$ 11.000,00
 - Conta de Água | R$ 1.200,00
 
-# 2. Product Backlog
+## 2. Product Backlog
 
 | Nº | Prioridade |  Usuário | Descrição |
 | --- | --- | --- | --- |
@@ -147,7 +149,7 @@ Atenção: os valores de custos foram suposições feitas em sala para fins de e
  
 ---
 
-# 3. Visão de Produto - Frase do Elevador
+## 3. Visão de Produto - Frase do Elevador
 
 **Para** a equipe da Casas Barreto e seus locatários (canteiro de obras e pessoas físicas) **Que têm** dificuldades com o controle manual de locações via planilhas e sofrem com a falta de sistemas específicos para esse nicho, **O** Sistema de Gestão Casas Barreto É uma plataforma web **Que oferece** o controle administrativo do estoque e uma vitrine online para consulta de disponibilidade e agendamento de datas.
 **Diferentemente de** planilhas do Excel e sistemas ERP genéricos, o Sistema de Gestão Casas Barreto **oferece** uma solução sob medida para o fluxo de locadoras de containers, integrando a administração real do inventário diretamente com a visualização do cliente final.
