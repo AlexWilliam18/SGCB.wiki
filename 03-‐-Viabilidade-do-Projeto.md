@@ -81,19 +81,20 @@ A primeira versão funcional do ERP será desenvolvida entre setembro e dezembro
 ### 1. Premissas do projeto
 
 | Premissa | Valor Adotado | Observação |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | **Duração do Projeto** | 30 meses (2,5 anos) | Período de desenvolvimento, validação e maturação da operação |
-| **Tamanho da Equipe** | 5 sócios | Desenvolvedores e gestores |
-| **Modelo de trabalho** | Remoto/Híbrido flexivel | Reduz custos de infraestrutura física |
-| **Remuneração dos sócios** | R$ 10.000,00 / mês por sócio | Total de R$ 50.000,00/mês (R$ 600.000,00/ano em pró-labore global) |
+| **Tamanho da Equipe** | 5 sócios | Desenvolvedores full-stack, comercial, suporte e implantação |
+| **Modelo de trabalho** | Presencial / Híbrido flexível | Base operacional enxuta em Itapira com visitas regionais |
+| **Remuneração dos sócios** | R$ 2.800,00 / mês por sócio | Total de R$ 14.000,00/mês (R$ 168.000,00/ano em pró-labore inicial de validação) |
 | **Regime tributário** | Simples Nacional (Anexo III) | Enquadramento garantido pelo Fator R ($\ge 28\%$) para o CNAE 6203-1/00 |
-| **Alíquota efetiva** | ~12,0% (4ª Faixa do Anexo III) | Alíquota real sobre a receita necessária (~R$ 880 mil/ano) para cobrir folha, custos e margem |
-| **Margem de Lucro** | 20% sobre os custos operacionais | Reserva técnica, investimento interno e remuneração do negócio |
+| **Alíquota efetiva** | 7,01% (média anual) | Progressão entre a 1ª e a 2ª faixa do Anexo III sobre receita de R$ 291,25 mil/ano |
+| **Margem Operacional** | ~8,9% líquida no Ano 1 | Lucro líquido de R$ 26.033,02 no 1º ano; *payback* total do CAPEX no 2º trimestre do Ano 2 |
 
+---
 
-## 2. Investimento Inicial em Equipamentos e Estrutura (CAPEX)
+### 2. Investimento Inicial em Equipamentos e Estrutura (CAPEX)
 
-Dimensionamento para 5 postos de trabalho simultâneos, computação de desenvolvimento, climatização adequada para o ambiente e estrutura de atendimento.
+Dimensionamento enxuto para 5 postos de trabalho simultâneos, computação de desenvolvimento, climatização adequada para o ambiente e estrutura de atendimento.
 
 | Categoria | Item / Especificação | Qtd | Valor Unit. (R$) | Total (R$) |
 | :--- | :--- | :---: | :---: | :---: |
@@ -110,9 +111,11 @@ Dimensionamento para 5 postos de trabalho simultâneos, computação de desenvol
 | **Legalização da Empresa** | Registro JUCESP, taxa municipal Itapira, e-CNPJs e alvará | 1 | 1.800,00 | 1.800,00 |
 | **Total do CAPEX Inicial** | | | | **56.450,00** |
 
-## 3. Custos Operacionais Mensais e Anuais (OPEX)
+---
 
-Acomodação de 5 postos requer uma sala comercial maior (aproximadamente 60 m² a 75 m² em Itapira) e elevação proporcional do consumo de energia, deslocamento e ferramentas.
+### 3. Custos Operacionais Mensais e Anuais (OPEX)
+
+Acomodação de 5 postos em sala comercial de aproximadamente 60 m² a 75 m² em Itapira, com estrutura enxuta para validação comercial na região.
 
 | Categoria | Descrição da Despesa | Custo Mensal (R$) | Custo Anual (R$) |
 | :--- | :--- | :---: | :---: |
@@ -125,20 +128,56 @@ Acomodação de 5 postos requer uma sala comercial maior (aproximadamente 60 m²
 | **Telecomunicações** | Planos móveis corporativos com WhatsApp ilimitado (2 linhas) | 130,00 | 1.560,00 |
 | **Serviços Contábeis** | Honorários contábeis (gestão do Simples Nacional e folha da equipe) | 650,00 | 7.800,00 |
 | **Infraestrutura em Nuvem** | Servidores (AWS/DigitalOcean), banco, domínio, e-mails e licenças de software | 950,00 | 11.400,00 |
-| **Deslocamento Regional** | Combustível e pedágio (2 frentes de visitas: Baixa Mogiana e bordas da RMC) | 1.100,00 | 13.200,00 |
+| **Deslocamento Regional** | Combustível e pedágio (visitas comerciais: Baixa Mogiana e Circuito das Águas) | 1.100,00 | 13.200,00 |
 | **Material e Limpeza** | Produtos de limpeza, papel, materiais de escritório e insumos de copa | 250,00 | 3.000,00 |
-| **Remuneração da Equipe** | Folha de pagamento total dos 5 profissionais | 14.000,00 | 168.000,00 |
+| **Remuneração da Equipe** | Folha de pagamento total dos 5 sócios (R$ 2.800,00 cada) | 14.000,00 | 168.000,00 |
 | **Total Custos Operacionais** | **OPEX Base (sem impostos sobre notas fiscais)** | **20.400,00** | **244.800,00** |
 
-## 4. Metas Comerciais e Precificação do SaaS
+---
 
-Com 2 profissionais voltados a vendas e 1 a implantação, a capacidade de tração cresce, viabilizando fechar 50 locadoras ativas ao final do primeiro ano:
+### 4. Metas Comerciais e Precificação do SaaS
 
-Assinatura mensal recorrente (MRR): R$ 650,00 por locadora (pacote corporativo para múltiplos usuários e relatórios operacionais).
+Com 2 sócios dedicados à prospecção comercial e 1 à implantação presencial, a operação viabiliza fechar **50 locadoras ativas** ao final do primeiro ano com ticket acessível para pequenas e médias empresas:
 
-Taxa de implantação/setup: R$ 1.600,00 (cobrada uma única vez por entrada para cobrir o trabalho presencial de migração de dados e parametrização).
+* **Assinatura mensal recorrente (MRR):** R$ 650,00 por locadora (pacote corporativo para múltiplos usuários, controle de pátio e relatórios operacionais).
+* **Taxa de implantação/setup:** R$ 1.600,00 (cobrada uma única vez por entrada para cobrir o trabalho presencial de migração de dados e parametrização).
+* **Meta de clientes:** Crescimento progressivo iniciando com 3 clientes no mês 1 e atingindo 50 locadoras ativas no mês 12 (gerando R$ 32.500,00/mês de MRR contratado de saída).
 
-Meta de clientes: Crescimento progressivo iniciando com 3 clientes no mês 1 e atingindo 50 locadoras ativas no mês 12.
+| Mês | Novos Clientes | Clientes Ativos | Rec. Setups (R$) | Rec. Mensal (R$) | Faturamento Bruto (R$) |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **1** | 3 | 3 | 4.800,00 | 1.950,00 | 6.750,00 |
+| **2** | 4 | 7 | 6.400,00 | 4.550,00 | 10.950,00 |
+| **3** | 4 | 11 | 6.400,00 | 7.150,00 | 13.550,00 |
+| **4** | 4 | 15 | 6.400,00 | 9.750,00 | 16.150,00 |
+| **5** | 5 | 20 | 8.000,00 | 13.000,00 | 21.000,00 |
+| **6** | 5 | 25 | 8.000,00 | 16.250,00 | 24.250,00 |
+| **7** | 5 | 30 | 8.000,00 | 19.500,00 | 27.500,00 |
+| **8** | 5 | 35 | 8.000,00 | 22.750,00 | 30.750,00 |
+| **9** | 4 | 39 | 6.400,00 | 25.350,00 | 31.750,00 |
+| **10** | 4 | 43 | 6.400,00 | 27.950,00 | 34.350,00 |
+| **11** | 4 | 47 | 6.400,00 | 30.550,00 | 36.950,00 |
+| **12** | 3 | 50 | 4.800,00 | 32.500,00 | 37.300,00 |
+| **Total** | **50** | **50** | **80.000,00** | **211.250,00** | **291.250,00** |
+
+---
+
+### 5. Cálculo Detalhado de Impostos (Simples Nacional)
+
+A empresa enquadra-se no **CNAE 6203-1/00** (desenvolvimento e licenciamento de softwares).
+
+**Validação do Fator R**
+
+A permanência no Anexo III exige folha de pagamento/pró-labore $\ge 28\%$ da receita bruta:
+* Folha anual da equipe: **R$ 168.000,00**
+* Faturamento bruto anual projetado: **R$ 291.250,00**
+
+$$\text{Fator R} = \frac{168.000,00}{291.250,00} = 57,68\%$$
+
+O Fator R de **57,68%** mantém a empresa enquadrada nas regras vantajosas do Anexo III durante todo o período.
+
+**Apuração Fiscal Progressiva do Ano 1**
+
+Nos primeiros 5 meses, com a receita acumulada dentro do limite de R$ 180.000,00, a alíquota é de 6,00%. A partir do 6º mês, o faturamento acumulado anualizado entra na 2ª faixa do Anexo III (alíquota nominal de 11,20% com dedução de R$ 9.360,00), elevando suavemente a alíquota efetiva:
 
 | Mês | Faturamento Bruto (R$) | Alíquota Efetiva Apurada | Valor do DAS Recolhido (R$) |
 | :---: | :---: | :---: | :---: |
@@ -156,85 +195,69 @@ Meta de clientes: Crescimento progressivo iniciando com 3 clientes no mês 1 e a
 | **12** | 37.300,00 | 7,99% | 2.980,27 |
 | **Total** | **291.250,00** | **7,01% (média anual)** | **20.416,98** |
 
-## 5. Cálculo Detalhado de Impostos (Simples Nacional)
-A empresa enquadra-se no CNAE 6203-1/00 (desenvolvimento e licenciamento de softwares).
+---
 
-**Validação do Fator R**
+### 6. Fluxo de Caixa Mês a Mês (Garantia de Saldo Positivo)
 
-A permanência no Anexo III exige folha de pagamento/pró-labore $\ge 28\%$ da receita bruta:
-- Folha anual da equipe: R$ 168.000,00
-- Faturamento bruto anual projetado: R$ 291.250,00$$\text{Fator R} = \frac{168.000,00}{291.250,00} = 57,68\%$$
+Para garantir que a conta bancária nunca entre no vermelho durante os meses de maturação inicial da carteira, é necessário um **Capital de Giro Inicial de R$ 50.000,00** (somado ao CAPEX de R$ 56.450,00, totalizando **R$ 106.450,00** de aporte inicial).
 
-O Fator R de 57,68% mantém a empresa enquadrada nas regras vantajosas do Anexo III.
+| Mês | Rec. Bruta Total (R$) | Impostos DAS (R$) | OPEX Fixo (R$) | Resultado Líquido do Mês (R$) | Saldo Bancário em Caixa (R$) |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **0** | - | - | - | - | **50.000,00** *(Aporte Giro)* |
+| **1** | 6.750,00 | 405,00 | 20.400,00 | -14.055,00 | **35.945,00** |
+| **2** | 10.950,00 | 657,00 | 20.400,00 | -10.107,00 | **25.838,00** |
+| **3** | 13.550,00 | 813,00 | 20.400,00 | -7.663,00 | **18.175,00** |
+| **4** | 16.150,00 | 969,00 | 20.400,00 | -5.219,00 | **12.956,00** |
+| **5** | 21.000,00 | 1.260,00 | 20.400,00 | -660,00 | **12.296,00** *(Ponto Mínimo)* |
+| **6** | 24.250,00 | 1.491,38 | 20.400,00 | +2.358,62 | **14.654,62** *(Break-even)* |
+| **7** | 27.500,00 | 1.831,50 | 20.400,00 | +5.268,50 | **19.923,12** |
+| **8** | 30.750,00 | 2.169,50 | 20.400,00 | +8.180,50 | **28.103,62** |
+| **9** | 31.750,00 | 2.336,80 | 20.400,00 | +9.013,20 | **37.116,82** |
+| **10** | 34.350,00 | 2.614,04 | 20.400,00 | +11.335,96 | **48.452,78** |
+| **11** | 36.950,00 | 2.889,49 | 20.400,00 | +13.660,51 | **62.113,29** |
+| **12** | 37.300,00 | 2.980,27 | 20.400,00 | +13.919,73 | **76.033,02** |
+| **Total** | **291.250,00** | **20.416,98** | **244.800,00** | **+26.033,02** | **76.033,02** |
 
+* **Ponto de Equilíbrio (*Break-even*):** Alcançado no **Mês 6** (com 25 clientes ativos). A partir desse momento, as entradas mensais cobrem todas as despesas e impostos com folga crescente.
+* **Segurança de Caixa:** O saldo bancário atinge sua mínima no **Mês 5** (**R$ 12.296,00**), garantindo liquidez sem risco de insolvência, e encerra o 12º mês com **R$ 76.033,02** em conta corrente (recomposição integral dos R$ 50.000,00 de capital de giro + **R$ 26.033,02** de lucro líquido acumulado).
 
-**Apuração Fiscal Progressiva do Ano 1** 
+---
 
-Nos primeiros 5 meses, com a receita acumulada dentro do limite de R$ 180.000, a alíquota é de 6,00%. A partir do 6º mês, o faturamento acumulado anualizado entra na 2ª faixa do Anexo III (alíquota nominal de 11,20% com dedução de R$ 9.360,00), elevando suavemente a alíquota efetiva:
+### 7. Resumo Executivo e Gastos Totais
 
-| Mês | Novos Clientes | Clientes Ativos | Rec. Setups (R$) | Rec. Mensal (R$) | Rec. Bruta Total (R$) | Impostos DAS (R$) | OPEX Fixo (R$) | Resultado Líquido do Mês (R$) | Saldo Bancário em Caixa (R$) |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **0** | - | - | - | - | - | - | - | - | **50.000,00** *(Aporte Giro)* |
-| **1** | 3 | 3 | 4.800,00 | 1.950,00 | 6.750,00 | 405,00 | 20.400,00 | -14.055,00 | **35.945,00** |
-| **2** | 4 | 7 | 6.400,00 | 4.550,00 | 10.950,00 | 657,00 | 20.400,00 | -10.107,00 | **25.838,00** |
-| **3** | 4 | 11 | 6.400,00 | 7.150,00 | 13.550,00 | 813,00 | 20.400,00 | -7.663,00 | **18.175,00** |
-| **4** | 4 | 15 | 6.400,00 | 9.750,00 | 16.150,00 | 969,00 | 20.400,00 | -5.219,00 | **12.956,00** |
-| **5** | 5 | 20 | 8.000,00 | 13.000,00 | 21.000,00 | 1.260,00 | 20.400,00 | -660,00 | **12.296,00** *(Ponto Mínimo)* |
-| **6** | 5 | 25 | 8.000,00 | 16.250,00 | 24.250,00 | 1.491,38 | 20.400,00 | +2.358,62 | **14.654,62** *(Break-even)* |
-| **7** | 5 | 30 | 8.000,00 | 19.500,00 | 27.500,00 | 1.831,50 | 20.400,00 | +5.268,50 | **19.923,12** |
-| **8** | 5 | 35 | 8.000,00 | 22.750,00 | 30.750,00 | 2.169,50 | 20.400,00 | +8.180,50 | **28.103,62** |
-| **9** | 4 | 39 | 6.400,00 | 25.350,00 | 31.750,00 | 2.336,80 | 20.400,00 | +9.013,20 | **37.116,82** |
-| **10** | 4 | 43 | 6.400,00 | 27.950,00 | 34.350,00 | 2.614,04 | 20.400,00 | +11.335,96 | **48.452,78** |
-| **11** | 4 | 47 | 6.400,00 | 30.550,00 | 36.950,00 | 2.889,49 | 20.400,00 | +13.660,51 | **62.113,29** |
-| **12** | 3 | 50 | 4.800,00 | 32.500,00 | 37.300,00 | 2.980,27 | 20.400,00 | +13.919,73 | **76.033,02** |
-| **Total** | **50** | **50** | **80.000,00** | **211.250,00** | **291.250,00** | **20.416,98** | **244.800,00** | **+26.033,02** | **76.033,02** |
-
-## 6. Fluxo de Caixa Mês a Mês (Garantia de Saldo Positivo)
-Para garantir que a conta bancária nunca entre no vermelho durante os meses de maturação inicial da carteira, é necessário um Capital de Giro Inicial de R$ 50.000,00.
-
-A tabela a seguir demonstra as entradas, saídas, resultado de cada período e a conservação do saldo bancário:
+#### Indicadores Consolidados do Ano 1
 
 | Indicador Estratégico | Valor / Parâmetro | Detalhamento |
 | :--- | :--- | :--- |
-| **Perfil da Equipe** | **5 Profissionais a R$ 10k/mês** | Todos com capacidade técnica full-stack, suporte N1/N2/N3 e implantação em campo. |
-| **Investimento em Estrutura (CAPEX)** | **R$ 73.050,00** | 5 notebooks de ponta, 10 monitores, ar 24k, no-break 3kVA, móveis NR-17 e legalização. |
-| **Capital de Giro Inicial Requerido** | **R$ 150.000,00** | Reserva que assegura caixa positivo em todos os meses (mínima de R$ 30,7k no Mês 5). |
-| **Aporte de Capital Total Inicial** | **R$ 223.050,00** | Montante financeiro total (CAPEX + Capital de Giro) para execução da operação. |
-| **Custo Operacional Mensal (OPEX)** | **R$ 58.400,00 / mês** | Despesas prediais em Itapira, nuvem, combustível regional e folha de R$ 50k. |
-| **Faturamento Bruto Projetado (Ano 1)** | **R$ 875.000,00** | 60 locadoras conquistadas (R$ 665k em mensalidades + R$ 210k em setups de entrada). |
-| **Tributação Total Anual (Simples Nacional)** | **R$ 92.761,39** | Alíquota média anual de 10,60% via Anexo III (benefício do Fator R em 68,57%). |
-| **Ponto de Equilíbrio (*Break-even*)** | **Mês 6 (29 clientes)** | Momento em que a receita bruta do mês supera todas as saídas operacionais e tributos. |
-| **Lucro Líquido do Exercício (Ano 1)** | **R$ 81.438,61** | Saldo positivo após pagamento de todos os salários de R$ 10k, despesas e impostos. |
-| **Saldo Bancário Final em Conta (Mês 12)** | **R$ 231.438,61** | Recomposição integral do capital de giro inicial somada ao lucro líquido acumulado. |
-| **Receita Recorrente Contratada de Saída** | **R$ 105.000,00 / mês** | Base contratual de MRR garantida para o início do Ano 2 (R$ 1,26 milhão/ano em assinaturas). |
+| **Perfil da Equipe** | **5 Sócios (R$ 2,8k/mês cada)** | Equipe multidisciplinar dedicada ao desenvolvimento, vendas e implantação inicial. |
+| **Investimento em Estrutura (CAPEX)** | **R$ 56.450,00** | 5 notebooks, 5 monitores, ar-condicionado 18k BTUs, no-break 2200VA, móveis e legalização. |
+| **Capital de Giro Inicial Requerido** | **R$ 50.000,00** | Reserva que assegura caixa positivo em todos os meses (mínima de R$ 12,3k no Mês 5). |
+| **Aporte de Capital Total Inicial** | **R$ 106.450,00** | Montante financeiro total (CAPEX + Capital de Giro) para viabilizar o arranque. |
+| **Custo Operacional Mensal (OPEX)** | **R$ 20.400,00 / mês** | Despesas prediais em Itapira, nuvem, combustível regional e folha de R$ 14k. |
+| **Faturamento Bruto Projetado (Ano 1)** | **R$ 291.250,00** | 50 locadoras conquistadas (R$ 211,25k em mensalidades + R$ 80k em setups de entrada). |
+| **Tributação Total Anual (Simples Nacional)** | **R$ 20.416,98** | Alíquota média anual de 7,01% via Anexo III (benefício do Fator R em 57,68%). |
+| **Ponto de Equilíbrio (*Break-even*)** | **Mês 6 (25 clientes)** | Momento em que a receita bruta do mês supera todas as saídas operacionais e tributos. |
+| **Lucro Líquido do Exercício (Ano 1)** | **R$ 26.033,02** | Saldo positivo operacional após pagamento de todos os salários, despesas e impostos. |
+| **Saldo Bancário Final em Conta (Mês 12)** | **R$ 76.033,02** | Recomposição integral do capital de giro inicial somada ao lucro líquido acumulado. |
+| **Receita Recorrente Contratada de Saída** | **R$ 32.500,00 / mês** | Base contratual de MRR garantida para o início do Ano 2 (R$ 390 mil/ano em assinaturas). |
 
-Ponto de Equilíbrio (Break-even): Alcançado no Mês 6 (com 25 clientes ativos). A partir desse momento, as entradas mensais cobrem todas as despesas e impostos com folga crescente. 
+#### Resumo dos Gastos Totais
 
-Segurança de Caixa: O saldo bancário atinge sua mínima no Mês 5 (R$ 12.296,00), garantindo liquidez sem risco de insolvência, e encerra o 12º mês com R$ 76.033,02 em conta corrente.
-
-## 7. Resumo dos Gastos Totais
-
-O gasto operacional fixo é de **R$ 58.400,00 por mês** (**R$ 700.800,00 ao ano**). Ao somar os impostos sobre as notas emitidas (Simples Nacional) e a estrutura inicial de equipamentos (CAPEX), o desembolso total do primeiro ano divide-se da seguinte forma:
-
----
-
-### Resumo dos Gastos Totais
+O gasto operacional fixo é de **R$ 20.400,00 por mês** (**R$ 244.800,00 ao ano**). Ao somar os impostos sobre as notas emitidas (Simples Nacional) e a estrutura inicial de equipamentos (CAPEX), o desembolso total necessário no primeiro ano divide-se da seguinte forma:
 
 | Categoria de Gasto | Valor Mensal Médio (R$) | Valor Anual Consolidado (R$) | Descrição |
-| --- | --- | --- | --- |
-| **Equipe (Folha)** | 50.000,00 | 600.000,00 | 5 profissionais sêniores a R$ 10.000,00 cada |
-| **Custos Operacionais Fixos** | 8.400,00 | 100.800,00 | Aluguel comercial, luz, água, nuvem, combustível e contabilidade |
-| **Subtotal Operacional Fixo (OPEX)** | **58.400,00** | **700.800,00** | Custo obrigatório recorrente para manter a empresa aberta |
-| **Impostos (Simples Nacional - DAS)** | 7.730,12 *(média)* | 92.761,39 | Varia de R$ 984,38 (mês 1) a R$ 14.196,70 (mês 12) |
-| **Total Operacional Corrente (OPEX + Impostos)** | **66.130,12** *(média)* | **793.561,39** | Custo total da operação rodando |
-| **Investimento Inicial (CAPEX)** | Pontual *(Mês 0)* | 73.050,00 | 5 notebooks de alta performance, 10 monitores, móveis e reforma |
-| **Desembolso Total Bruto do Ano 1** | — | **866.611,39** | Toda a saída financeira somada no 1º ano |
+| :--- | :---: | :---: | :--- |
+| **Equipe (Folha)** | 14.000,00 | 168.000,00 | 5 sócios com pró-labore inicial de R$ 2.800,00 cada |
+| **Custos Operacionais Fixos** | 6.400,00 | 76.800,00 | Aluguel comercial, luz, água, nuvem, combustível e contabilidade |
+| **Subtotal Operacional Fixo (OPEX)** | **20.400,00** | **244.800,00** | Custo obrigatório recorrente para manter a empresa aberta |
+| **Impostos (Simples Nacional - DAS)** | 1.701,42 *(média)* | 20.416,98 | Varia de R$ 405,00 (mês 1) a R$ 2.980,27 (mês 12) |
+| **Total Operacional Corrente (OPEX + Impostos)** | **22.101,42** *(média)* | **265.216,98** | Custo total da operação rodando |
+| **Investimento Inicial (CAPEX)** | Pontual *(Mês 0)* | 56.450,00 | 5 notebooks, 5 monitores, móveis, climatização e legalização |
+| **Desembolso Total Bruto do Ano 1** | — | **321.666,98** | Faturamento necessário no Ano 1 para cobrir 100% dos custos e CAPEX |
 
----
+#### Detalhamento das Faixas Mensais
 
-### Detalhamento das Faixas Mensais
-
-* **Gasto Mensal no Início (Mês 1):** **R$ 59.384,38**
-  - *(R$ 58.400,00 de custos fixos + R$ 984,38 de impostos sobre o faturamento inicial).*
-* **Gasto Mensal no Final do 1º Ano (Mês 12):** **R$ 72.596,70**
-  - *(R$ 58.400,00 de custos fixos + R$ 14.196,70 de impostos sobre o faturamento de 60 locadoras ativas).*
+* **Gasto Mensal no Início (Mês 1):** **R$ 20.805,00**  
+  *(R$ 20.400,00 de custos fixos + R$ 405,00 de impostos sobre o faturamento inicial).*
+* **Gasto Mensal no Final do 1º Ano (Mês 12):** **R$ 23.380,27**  
+  *(R$ 20.400,00 de custos fixos + R$ 2.980,27 de impostos sobre o faturamento de 50 locadoras ativas).*
