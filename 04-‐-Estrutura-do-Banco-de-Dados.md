@@ -2,9 +2,31 @@
 
 ## Documentação das tabelas — Casa Barretto
 
-Documentação do banco de dados **`sgcb`**, conforme foi implementado no arquivo `database/migrations/001_create_schema_casa_barretto.sql` (27 tabelas), a partir do DER `Casa_Barretto_DER.drawio`. `PK` indica chave primária, `FK` indica chave estrangeira e `UK` indica campo único (`UNIQUE`, não aceita valores repetidos).
+Documentação do banco de dados **`sgcb`**, conforme está implementado nos scripts da pasta `database/migrations/`:
+
+| Script | O que faz |
+|---|---|
+| `001_create_schema_casa_barretto.sql` | Cria o banco e as **29 tabelas** do sistema. |
+| `002_manutencao_previsao_retorno.sql` | Acrescenta `previsao_retorno` em `manutencoes` (para bancos criados antes da mudança). |
+| `003_unidade_fornecedor_valor_compra.sql` | Acrescenta `fornecedor_id`, `valor_compra` e `data_compra` em `unidades_fisicas` (para bancos criados antes da mudança). |
+
+Quem cria o banco do zero com a migração 001 atual já recebe todas as colunas; as migrações 002 e 003 só atualizam bancos antigos (usam `IF NOT EXISTS`, então podem ser executadas sem risco).
+
+`PK` indica chave primária, `FK` indica chave estrangeira e `UK` indica campo único (`UNIQUE`, não aceita valores repetidos).
 
 > **Banco utilizado:** MariaDB 10.11 do XAMPP (os scripts também rodam no MySQL 8). No MariaDB, `BOOLEAN` é gravado como `TINYINT(1)` (0 = falso, 1 = verdadeiro) e `JSON` é gravado como `LONGTEXT` com validação de JSON.
+
+### O que mudou em relação à primeira versão (27 → 29 tabelas)
+
+| Mudança | Tabela | Motivo |
+|---|---|---|
+| **Nova tabela** | `contrato_enderecos_entrega` | O local de entrega passou a pertencer ao **contrato** (1:1), e não ao cadastro do cliente. Mudar o endereço do cliente depois não altera a entrega de um contrato já feito. |
+| **Nova tabela** | `contrato_versoes` | Guarda a "segunda via": antes de corrigir um contrato já gerado, o sistema grava uma cópia completa de como ele estava, com o motivo e o que mudou. |
+| Alterada | `enderecos_pessoa` | Virou **1:1** com `pessoas` (`pessoa_id` é `UNIQUE`): é só o endereço cadastral. Saíram `tipo`, `descricao`, `principal`, `ativo` e `principal_pessoa_id`. |
+| Alterada | `contratos` | Saíram `endereco_entrega_id` e `dados_entrega_snapshot` (o endereço agora fica em `contrato_enderecos_entrega`). |
+| Alterada | `unidades_fisicas` | Novos campos `fornecedor_id`, `valor_compra` e `data_compra`: cada contêiner guarda de quem foi comprado e por quanto. |
+| Alterada | `manutencoes` | Novo campo `previsao_retorno`: o contêiner fica bloqueado na agenda da saída até o fim do dia previsto para voltar. |
+| Regra de uso | `precos_produto` | O `ENUM` ainda aceita `SEMANAL`, mas o sistema trabalha só com `DIARIA`, `QUINZENAL` e `MENSAL` (o seed `006_remover_preco_semanal.sql` apaga os preços semanais). |
 
 ## Diagrama entidade-relacionamento (DER)
 
@@ -131,10 +153,7 @@ erDiagram
     }
     ENDERECOS_PESSOA {
         BIGINT_UNSIGNED id PK
-        BIGINT_UNSIGNED pessoa_id FK
-        ENUM tipo
-        VARCHAR_100 descricao
-        BOOLEAN principal
+        BIGINT_UNSIGNED pessoa_id FK, UK
         VARCHAR_8 cep
         VARCHAR_200 rua
         VARCHAR_20 numero
@@ -142,8 +161,6 @@ erDiagram
         VARCHAR_100 cidade
         CHAR_2 uf
         VARCHAR_150 complemento
-        BOOLEAN ativo
-        BIGINT_UNSIGNED principal_pessoa_id UK
     }
     EMPRESAS {
         BIGINT_UNSIGNED id PK
@@ -210,11 +227,14 @@ erDiagram
     UNIDADES_FISICAS {
         BIGINT_UNSIGNED id PK
         BIGINT_UNSIGNED produto_id FK
+        BIGINT_UNSIGNED fornecedor_id FK
         VARCHAR_50 codigo UK
         ENUM estado_operacional
         VARCHAR_200 localidade
         DATETIME ultima_vistoria_em
         TEXT observacoes
+        DECIMAL_14_2 valor_compra
+        DATE data_compra
         DATETIME criado_em
     }
     MANUTENCOES {
@@ -226,6 +246,7 @@ erDiagram
         ENUM prioridade
         ENUM status
         DATETIME data_prevista
+        DATETIME previsao_retorno
         DATETIME iniciada_em
         DATETIME concluida_em
         VARCHAR_150 responsavel_externo
@@ -237,7 +258,6 @@ erDiagram
         BIGINT_UNSIGNED id PK
         BIGINT_UNSIGNED empresa_id FK
         BIGINT_UNSIGNED cliente_id FK
-        BIGINT_UNSIGNED endereco_entrega_id FK
         BIGINT_UNSIGNED condicao_pagamento_id FK
         BIGINT_UNSIGNED criado_por FK
         VARCHAR_50 numero_locacao UK
@@ -258,11 +278,33 @@ erDiagram
         TEXT condicoes_gerais_snapshot
         JSON dados_cliente_snapshot
         JSON dados_empresa_snapshot
-        JSON dados_entrega_snapshot
         DATETIME criado_em
         DATETIME finalizado_em
         DATETIME cancelado_em
         VARCHAR_500 motivo_cancelamento
+    }
+    CONTRATO_ENDERECOS_ENTREGA {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED contrato_id FK, UK
+        BOOLEAN endereco_do_cliente
+        VARCHAR_8 cep
+        VARCHAR_200 rua
+        VARCHAR_20 numero
+        VARCHAR_100 bairro
+        VARCHAR_100 cidade
+        CHAR_2 uf
+        VARCHAR_150 complemento
+        VARCHAR_150 referencia
+    }
+    CONTRATO_VERSOES {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED contrato_id FK
+        BIGINT_UNSIGNED alterado_por FK
+        INT_UNSIGNED versao
+        JSON dados
+        VARCHAR_500 motivo
+        VARCHAR_255 alteracoes
+        DATETIME alterado_em
     }
     CONTRATO_ITENS {
         BIGINT_UNSIGNED id PK
@@ -338,7 +380,7 @@ erDiagram
     CONDICOES_PAGAMENTO ||--o{ PESSOAS : condicao_pagamento_id
     ARQUIVOS o|--o{ PESSOAS : foto_arquivo_id
     USUARIOS ||--o{ PESSOAS : criado_por
-    PESSOAS ||--o{ ENDERECOS_PESSOA : pessoa_id
+    PESSOAS ||--o| ENDERECOS_PESSOA : pessoa_id
     PESSOAS ||--o{ PESSOA_ANEXOS : pessoa_id
     ARQUIVOS ||--o{ PESSOA_ANEXOS : arquivo_id
     ARQUIVOS o|--o{ EMPRESAS : logo_arquivo_id
@@ -349,14 +391,17 @@ erDiagram
     USUARIOS ||--o{ PRODUTOS : criado_por
     PRODUTOS ||--o{ PRECOS_PRODUTO : produto_id
     PRODUTOS ||--o{ UNIDADES_FISICAS : produto_id
+    PESSOAS o|--o{ UNIDADES_FISICAS : fornecedor_id
     UNIDADES_FISICAS ||--o{ MANUTENCOES : unidade_id
     USUARIOS o|--o{ MANUTENCOES : responsavel_usuario_id
     USUARIOS ||--o{ MANUTENCOES : criado_por
     EMPRESAS ||--o{ CONTRATOS : empresa_id
     PESSOAS ||--o{ CONTRATOS : cliente_id
-    ENDERECOS_PESSOA ||--o{ CONTRATOS : endereco_entrega_id
     CONDICOES_PAGAMENTO ||--o{ CONTRATOS : condicao_pagamento_id
     USUARIOS ||--o{ CONTRATOS : criado_por
+    CONTRATOS ||--o| CONTRATO_ENDERECOS_ENTREGA : contrato_id
+    CONTRATOS ||--o{ CONTRATO_VERSOES : contrato_id
+    USUARIOS o|--o{ CONTRATO_VERSOES : alterado_por
     CONTRATOS ||--o{ CONTRATO_ITENS : contrato_id
     PRODUTOS ||--o{ CONTRATO_ITENS : produto_id
     UNIDADES_FISICAS o|--o{ AGENDA_UNIDADES : unidade_id
@@ -382,6 +427,7 @@ erDiagram
 | `PK` | Chave primária (*Primary Key*) | Identifica unicamente cada registro da tabela. Nas tabelas com `id`, ele é gerado automaticamente (`AUTO_INCREMENT`). |
 | `FK` | Chave estrangeira (*Foreign Key*) | Campo que referencia um registro de outra tabela (`FOREIGN KEY ... REFERENCES`). |
 | `PK, FK` | Chave primária e estrangeira | Participa da identificação do registro e também referencia outra tabela. |
+| `FK, UK` | Chave estrangeira única | Referencia outra tabela e não pode repetir: é assim que o banco garante um relacionamento **1:1** (ex.: um endereço por pessoa). |
 | `UK` | Campo único (`UNIQUE`) | O valor não pode se repetir na tabela (ex.: e-mail, CPF/CNPJ, códigos). |
 | `CHECK` | Regra de validação | Condição que o banco confere ao gravar (ex.: valor não negativo). Listada abaixo de cada tabela. |
 | `1` ou barra | Um | Participação de exatamente um registro naquele lado do relacionamento. |
@@ -411,13 +457,25 @@ erDiagram
 | `DATE` / `DATETIME` | Data / data e hora. |
 | `BOOLEAN` | Verdadeiro ou falso. |
 | `ENUM(...)` | Lista fechada de opções. |
-| `JSON` | Dados estruturados (cópias de dados no contrato, detalhes da auditoria). |
+| `JSON` | Dados estruturados (cópias de dados no contrato, versões do contrato, detalhes da auditoria). |
+
+## Tabelas por área
+
+| Área | Tabelas | Qtde |
+|---|---|---|
+| 1. Acesso | `cargos`, `modulos`, `permissoes`, `cargo_permissoes`, `usuarios`, `usuario_permissoes`, `sessoes_usuario`, `recuperacoes_senha` | 8 |
+| 2. Arquivos e cadastros | `arquivos`, `condicoes_pagamento`, `pessoas`, `pessoa_anexos`, `enderecos_pessoa`, `empresas`, `preferencias_contrato` | 7 |
+| 3. Estoque | `categorias`, `produtos`, `precos_produto`, `unidades_fisicas`, `manutencoes` | 5 |
+| 4. Locação | `contratos`, `contrato_enderecos_entrega`, `contrato_versoes`, `contrato_itens`, `agenda_unidades`, `contrato_documentos` | 6 |
+| 5. Financeiro | `parcelas`, `pagamentos` | 2 |
+| 6. Auditoria | `auditoria` | 1 |
+| **Total** | | **29** |
 
 ---
 
 ## `cargos`
 
-Cargos (perfis de acesso). Ex.: Administrador, Operador.
+Cargos (perfis de acesso). Ex.: Administrador, Operador, Gerente, Administrador Master.
 
 | Campo | Tipo | Chave | Descrição |
 |---|---|---|---|
@@ -559,7 +617,7 @@ Tabela intermediária (N:N) entre pessoas e arquivos: documentos anexados ao cad
 
 ## `auditoria`
 
-Registro de quem fez o quê no sistema.
+Registro de quem fez o quê no sistema (gravado pelo PHP, pela classe `Auditoria`).
 
 | Campo | Tipo | Chave | Descrição |
 |---|---|---|---|
@@ -567,13 +625,13 @@ Registro de quem fez o quê no sistema.
 | `usuario_id` | `BIGINT UNSIGNED` | FK | Usuário que fez a ação (`usuarios.id`). |
 | `entidade` | `VARCHAR(80)` | — | Nome da tabela afetada. |
 | `registro_id` | `BIGINT UNSIGNED` | — | Id do registro afetado. |
-| `acao` | `VARCHAR(40)` | — | Ação realizada (ex.: `CRIAR`, `ALTERAR`, `EXCLUIR`). |
+| `acao` | `VARCHAR(40)` | — | Ação realizada (ex.: `CRIAR`, `ALTERAR`, `GERAR`, `FINALIZAR`). |
 | `detalhes` | `JSON` | — | Detalhes da ocorrência em formato JSON. |
 | `criado_em` | `DATETIME` | — | Data e hora da ação. |
 
 ## `pessoas`
 
-Pessoas físicas ou jurídicas: clientes que alugam e fornecedores de produtos.
+Pessoas físicas ou jurídicas: clientes que alugam e fornecedores de produtos e de contêineres.
 
 | Campo | Tipo | Chave | Descrição |
 |---|---|---|---|
@@ -605,15 +663,12 @@ Pessoas físicas ou jurídicas: clientes que alugam e fornecedores de produtos.
 
 ## `enderecos_pessoa`
 
-Endereços de uma pessoa (uma pessoa pode ter vários).
+Endereço **cadastral** de uma pessoa: onde o cliente reside ou onde a empresa fica. Relacionamento **1:1** com `pessoas`: como `pessoa_id` é `UNIQUE`, cada pessoa tem um único endereço. O local de entrega dos contêineres não fica aqui; ele pertence ao contrato (`contrato_enderecos_entrega`).
 
 | Campo | Tipo | Chave | Descrição |
 |---|---|---|---|
 | `id` | `BIGINT UNSIGNED` | PK | Identificador único do registro. |
-| `pessoa_id` | `BIGINT UNSIGNED` | FK | Pessoa dona do endereço (`pessoas.id`). |
-| `tipo` | `ENUM('RESIDENCIAL','COMERCIAL','ENTREGA','COBRANCA')` | — | Tipo do endereço. |
-| `descricao` | `VARCHAR(100)` | — | Descrição do endereço (ex.: "Obra centro"). |
-| `principal` | `BOOLEAN` | — | Indica se é o endereço principal. |
+| `pessoa_id` | `BIGINT UNSIGNED` | FK, UK | Pessoa dona do endereço (`pessoas.id`); obrigatório e não pode repetir. |
 | `cep` | `VARCHAR(8)` | — | CEP, só números. |
 | `rua` | `VARCHAR(200)` | — | Rua ou logradouro. |
 | `numero` | `VARCHAR(20)` | — | Número do imóvel. |
@@ -621,8 +676,6 @@ Endereços de uma pessoa (uma pessoa pode ter vários).
 | `cidade` | `VARCHAR(100)` | — | Cidade. |
 | `uf` | `CHAR(2)` | — | Sigla do estado. |
 | `complemento` | `VARCHAR(150)` | — | Complemento. |
-| `ativo` | `BOOLEAN` | — | Indica se o endereço está ativo. |
-| `principal_pessoa_id` | `BIGINT UNSIGNED` | UK | Garante **um único endereço principal por pessoa**: recebe o id da pessoa só no endereço principal e fica vazio (`NULL`) nos demais. Como é `UNIQUE`, não aceita dois principais para a mesma pessoa. |
 
 ## `empresas`
 
@@ -685,13 +738,13 @@ Categorias de produto. Ex.: Container Escritório, Container Almoxarifado.
 
 ## `produtos`
 
-Produto = **modelo** que pode ser alugado (ex.: "Container 20 pés escritório"). Cada contêiner real desse modelo fica em `unidades_fisicas`.
+Produto = **modelo** que pode ser alugado (ex.: "Contêiner Modelo B (2,50 m)"). Cada contêiner real desse modelo fica em `unidades_fisicas`.
 
 | Campo | Tipo | Chave | Descrição |
 |---|---|---|---|
 | `id` | `BIGINT UNSIGNED` | PK | Identificador único do registro. |
 | `categoria_id` | `BIGINT UNSIGNED` | FK | Categoria do produto (`categorias.id`). |
-| `fornecedor_id` | `BIGINT UNSIGNED` | FK | Pessoa cadastrada como fornecedora (`pessoas.id`). |
+| `fornecedor_id` | `BIGINT UNSIGNED` | FK | Fornecedor principal do modelo (`pessoas.id`). O fornecedor de cada contêiner fica em `unidades_fisicas.fornecedor_id`. |
 | `criado_por` | `BIGINT UNSIGNED` | FK | Usuário que cadastrou (`usuarios.id`). |
 | `codigo` | `VARCHAR(40)` | UK | Código do produto; não pode repetir. |
 | `nome` | `VARCHAR(200)` | — | Nome do produto. |
@@ -712,14 +765,14 @@ Preços do produto por periodicidade. A chave primária é a combinação produt
 | Campo | Tipo | Chave | Descrição |
 |---|---|---|---|
 | `produto_id` | `BIGINT UNSIGNED` | PK, FK | Produto (`produtos.id`). |
-| `periodicidade` | `ENUM('DIARIA','SEMANAL','QUINZENAL','MENSAL')` | PK | Período de cobrança do preço. |
+| `periodicidade` | `ENUM('DIARIA','SEMANAL','QUINZENAL','MENSAL')` | PK | Período de cobrança do preço. O sistema usa `DIARIA`, `QUINZENAL` e `MENSAL`. |
 | `valor` | `DECIMAL(14,2)` | — | Valor cobrado no período. |
 
 **Regras (CHECK):** `valor >= 0`.
 
 ## `unidades_fisicas`
 
-Unidade física = cada contêiner real, com código próprio (ex.: `CB-020-001`).
+Unidade física = cada contêiner real, com código próprio (ex.: `CB-020-001`). Um mesmo modelo pode ser comprado de fornecedores diferentes e por preços diferentes, por isso a origem da compra fica em cada contêiner.
 
 | Campo | Tipo | Chave | Descrição |
 |---|---|---|---|
@@ -730,7 +783,14 @@ Unidade física = cada contêiner real, com código próprio (ex.: `CB-020-001`)
 | `localidade` | `VARCHAR(200)` | — | Onde o contêiner está agora. |
 | `ultima_vistoria_em` | `DATETIME` | — | Data e hora da última vistoria. |
 | `observacoes` | `TEXT` | — | Observações. |
-| `criado_em` | `DATETIME` | — | Data e hora de criação do registro. |
+| `fornecedor_id` | `BIGINT UNSIGNED` | FK | De quem o contêiner foi comprado (`pessoas.id`, tipo `FORNECEDOR` ou `AMBOS`). |
+| `valor_compra` | `DECIMAL(14,2)` | — | Quanto foi pago por este contêiner. |
+| `data_compra` | `DATE` | — | Quando foi comprado (opcional). |
+| `criado_em` | `DATETIME` | — | Data e hora de criação do registro (entrada no estoque). |
+
+**Regras (CHECK):** `valor_compra >= 0`.
+
+> As colunas `fornecedor_id`, `valor_compra` e `data_compra` são preenchidas pelo **Ajustar estoque** (entrada) e pela quantidade inicial no cadastro do produto. Em bancos antigos, a migração 003 cria as colunas e preenche os contêineres existentes com o fornecedor e o valor do bem do produto.
 
 ## `manutencoes`
 
@@ -745,7 +805,8 @@ Manutenções de um contêiner (preventiva, corretiva...).
 | `tipo` | `VARCHAR(100)` | — | Tipo da manutenção (ex.: preventiva, corretiva). |
 | `prioridade` | `ENUM('BAIXA','MEDIA','ALTA','URGENTE')` | — | Prioridade da manutenção. |
 | `status` | `ENUM('AGENDADA','EM_ANDAMENTO','CONCLUIDA','CANCELADA')` | — | Situação da manutenção. |
-| `data_prevista` | `DATETIME` | — | Data e hora previstas. |
+| `data_prevista` | `DATETIME` | — | Saída prevista do contêiner para a manutenção. |
+| `previsao_retorno` | `DATETIME` | — | Dia previsto para o contêiner voltar ao pátio. Ele fica bloqueado na agenda até o fim desse dia (e continua bloqueado se a manutenção não for concluída). |
 | `iniciada_em` | `DATETIME` | — | Data e hora de início. |
 | `concluida_em` | `DATETIME` | — | Data e hora de conclusão. |
 | `responsavel_externo` | `VARCHAR(150)` | — | Empresa ou pessoa de fora que fez o serviço. |
@@ -753,18 +814,17 @@ Manutenções de um contêiner (preventiva, corretiva...).
 | `custo` | `DECIMAL(14,2)` | — | Custo da manutenção. |
 | `criado_em` | `DATETIME` | — | Data e hora de criação do registro. |
 
-**Regras (CHECK):** `custo >= 0`; `concluida_em >= iniciada_em` (não termina antes de começar).
+**Regras (CHECK):** `custo >= 0`; `concluida_em >= iniciada_em` (não termina antes de começar); `previsao_retorno >= data_prevista` (não volta antes de sair).
 
 ## `contratos`
 
-Contrato de locação. Os campos `*_snapshot` guardam uma cópia dos dados no dia da assinatura, para o contrato não mudar se o cadastro do cliente ou da empresa mudar depois.
+Contrato de locação. Os campos `*_snapshot` guardam uma cópia dos dados no dia da assinatura, para o contrato não mudar se o cadastro do cliente ou da empresa mudar depois. O local de entrega fica na tabela `contrato_enderecos_entrega`.
 
 | Campo | Tipo | Chave | Descrição |
 |---|---|---|---|
 | `id` | `BIGINT UNSIGNED` | PK | Identificador único do registro. |
 | `empresa_id` | `BIGINT UNSIGNED` | FK | Empresa locadora (`empresas.id`). |
 | `cliente_id` | `BIGINT UNSIGNED` | FK | Pessoa que aluga (`pessoas.id`). |
-| `endereco_entrega_id` | `BIGINT UNSIGNED` | FK | Endereço de entrega (`enderecos_pessoa.id`). |
 | `condicao_pagamento_id` | `BIGINT UNSIGNED` | FK | Condição de pagamento (`condicoes_pagamento.id`). |
 | `criado_por` | `BIGINT UNSIGNED` | FK | Usuário que criou (`usuarios.id`). |
 | `numero_locacao` | `VARCHAR(50)` | UK | Número da locação; não pode repetir. |
@@ -785,13 +845,47 @@ Contrato de locação. Os campos `*_snapshot` guardam uma cópia dos dados no di
 | `condicoes_gerais_snapshot` | `TEXT` | — | Cópia das condições gerais no dia da assinatura. |
 | `dados_cliente_snapshot` | `JSON` | — | Cópia dos dados do cliente no dia da assinatura. |
 | `dados_empresa_snapshot` | `JSON` | — | Cópia dos dados da empresa no dia da assinatura. |
-| `dados_entrega_snapshot` | `JSON` | — | Cópia dos dados de entrega no dia da assinatura. |
 | `criado_em` | `DATETIME` | — | Data e hora de criação. |
 | `finalizado_em` | `DATETIME` | — | Data e hora da finalização. |
 | `cancelado_em` | `DATETIME` | — | Data e hora do cancelamento. |
 | `motivo_cancelamento` | `VARCHAR(500)` | — | Motivo do cancelamento. |
 
 **Regras (CHECK):** `data_fim >= data_inicio`; `dia_vencimento` entre 1 e 31; `frete_deslocamento`, `outros_valores` e `caucao >= 0`; `numero_parcelas >= 1`.
+
+## `contrato_enderecos_entrega`
+
+**Tabela nova.** Local de entrega/instalação dos contêineres de um contrato. Relacionamento **1:1** com `contratos` (`contrato_id` é `UNIQUE`). O endereço pertence ao contrato: mudar o cadastro do cliente depois não altera a entrega.
+
+| Campo | Tipo | Chave | Descrição |
+|---|---|---|---|
+| `id` | `BIGINT UNSIGNED` | PK | Identificador único do registro. |
+| `contrato_id` | `BIGINT UNSIGNED` | FK, UK | Contrato (`contratos.id`); obrigatório e não pode repetir. |
+| `endereco_do_cliente` | `BOOLEAN` | — | `TRUE` = cópia do endereço cadastral do cliente (atualizada ao gerar o contrato); `FALSE` = endereço digitado no próprio contrato. |
+| `cep` | `VARCHAR(8)` | — | CEP. |
+| `rua` | `VARCHAR(200)` | — | Rua ou logradouro. |
+| `numero` | `VARCHAR(20)` | — | Número. |
+| `bairro` | `VARCHAR(100)` | — | Bairro. |
+| `cidade` | `VARCHAR(100)` | — | Cidade. |
+| `uf` | `CHAR(2)` | — | Sigla do estado. |
+| `complemento` | `VARCHAR(150)` | — | Complemento. |
+| `referencia` | `VARCHAR(150)` | — | Ponto de referência para a equipe de entrega. |
+
+## `contrato_versoes`
+
+**Tabela nova.** Versões (segunda via) do contrato. Antes de cada correção de um contrato já gerado, o sistema guarda uma cópia completa de como ele estava. `versao = 1` é o original.
+
+| Campo | Tipo | Chave | Descrição |
+|---|---|---|---|
+| `id` | `BIGINT UNSIGNED` | PK | Identificador único do registro. |
+| `contrato_id` | `BIGINT UNSIGNED` | FK | Contrato (`contratos.id`); obrigatório. |
+| `versao` | `INT UNSIGNED` | — | Número da versão (1 = original, 2, 3...); obrigatório. |
+| `dados` | `JSON` | — | Contrato completo como estava nesta versão; obrigatório. |
+| `motivo` | `VARCHAR(500)` | — | Por que esta versão foi substituída; obrigatório. |
+| `alteracoes` | `VARCHAR(255)` | — | O que mudou (ex.: "Local de entrega, Vencimentos"). |
+| `alterado_por` | `BIGINT UNSIGNED` | FK | Usuário que fez a alteração que substituiu esta versão (`usuarios.id`). |
+| `alterado_em` | `DATETIME` | — | Data e hora da alteração; obrigatório. |
+
+**Regras:** `UNIQUE (contrato_id, versao)`: o mesmo contrato não pode ter duas versões com o mesmo número.
 
 ## `contrato_itens`
 
@@ -816,7 +910,7 @@ Itens do contrato: quais produtos foram alugados, quantidade e valores. Funciona
 
 ## `agenda_unidades`
 
-Agenda de ocupação dos contêineres (por locação ou por manutenção). É por esta tabela que se sabe se um contêiner está livre em um período.
+Agenda de ocupação dos contêineres (por locação ou por manutenção). É por esta tabela que se sabe se um contêiner está livre em um período (tela **Consultar disponibilidade** e **Novo contrato**).
 
 | Campo | Tipo | Chave | Descrição |
 |---|---|---|---|
@@ -835,7 +929,7 @@ Agenda de ocupação dos contêineres (por locação ou por manutenção). É po
 
 ## `contrato_documentos`
 
-Documentos gerados para o contrato (PDF do contrato, aditivos...), com versão.
+Documentos gerados para o contrato (PDF do contrato, aditivos...), com versão. Tabela prevista no modelo para guardar os PDFs gerados; o sistema em PHP ainda não grava nela. O histórico de alterações do contrato fica em `contrato_versoes`.
 
 | Campo | Tipo | Chave | Descrição |
 |---|---|---|---|
@@ -890,6 +984,18 @@ Pagamentos recebidos. Um estorno não apaga o pagamento: apenas preenche `estorn
 
 ---
 
+## Tabelas auxiliares criadas pelas triggers
+
+Além das 29 tabelas da migração, os scripts de triggers criam **3 tabelas de histórico**, preenchidas automaticamente pelo próprio banco (ninguém grava nelas pelo PHP). Elas só existem depois que os scripts da pasta `database/triggers/` são importados. O detalhe de cada trigger está na página **7 - Comandos SQL Avançado**.
+
+| Tabela | Criada por | Quem grava | O que guarda |
+|---|---|---|---|
+| `historico_estado_unidades` | `trg_triggers_avancadas_sgcb.sql` | Trigger `trg_unidades_historico_estado` | Cada mudança de estado ou de local de um contêiner (antes → depois). **Ativa no uso do sistema.** |
+| `historico_precos_produto` | `trg_triggers_avancadas_sgcb.sql` | Trigger `trg_precos_produto_historico` | Cada mudança de preço de locação, com a variação em %. |
+| `auditoria_pagamentos` | `trg_auditoria_pagamentos.sql` | Triggers `trg_pagamentos_auditoria_insert` e `trg_pagamentos_auditoria_update` | Inclusão, alteração e estorno de pagamentos, com valores antigos e novos. |
+
+---
+
 ### Relações entre entidades
 
 A cardinalidade é descrita da entidade de origem para a de destino. Quando o relacionamento usa uma tabela intermediária, ela aparece como destino.
@@ -908,7 +1014,7 @@ A cardinalidade é descrita da entidade de origem para a de destino. Quando o re
 | `condicoes_pagamento` | 1:N | `pessoas` | Uma condição de pagamento pode ser usada por várias pessoas. |
 | `arquivos` | 1:N | `pessoas` | Um arquivo pode ser a foto de um cadastro de pessoa. |
 | `usuarios` | 1:N | `pessoas` | Um usuário pode criar vários cadastros. |
-| `pessoas` | 1:N | `enderecos_pessoa` | Uma pessoa pode ter vários endereços (apenas um principal). |
+| `pessoas` | **1:1** | `enderecos_pessoa` | Cada pessoa tem um único endereço cadastral (`pessoa_id` é `UNIQUE`). |
 | `pessoas` | 1:N | `pessoa_anexos` | Relaciona pessoas e arquivos anexados (N:N). |
 | `arquivos` | 1:N | `pessoa_anexos` | Um arquivo pode ser anexado a cadastros de pessoas. |
 | `arquivos` | 1:N | `empresas` | Um arquivo pode ser o logotipo da empresa. |
@@ -919,13 +1025,16 @@ A cardinalidade é descrita da entidade de origem para a de destino. Quando o re
 | `usuarios` | 1:N | `produtos` | Um usuário pode cadastrar vários produtos. |
 | `produtos` | 1:N | `precos_produto` | Um produto tem um preço por periodicidade. |
 | `produtos` | 1:N | `unidades_fisicas` | Um produto (modelo) possui várias unidades físicas (contêineres). |
+| `pessoas` | 1:N | `unidades_fisicas` | Um fornecedor pode ter vendido vários contêineres (`fornecedor_id`). |
 | `unidades_fisicas` | 1:N | `manutencoes` | Um contêiner pode ter várias manutenções. |
 | `usuarios` | 1:N | `manutencoes` | Usuários podem ser responsáveis por manutenções ou registrá-las. |
 | `empresas` | 1:N | `contratos` | Uma empresa pode ter vários contratos. |
 | `pessoas` | 1:N | `contratos` | Um cliente pode ter vários contratos. |
-| `enderecos_pessoa` | 1:N | `contratos` | Um endereço pode ser o de entrega em vários contratos. |
 | `condicoes_pagamento` | 1:N | `contratos` | Uma condição de pagamento pode ser usada em vários contratos. |
 | `usuarios` | 1:N | `contratos` | Um usuário pode criar vários contratos. |
+| `contratos` | **1:1** | `contrato_enderecos_entrega` | Cada contrato tem um único local de entrega (`contrato_id` é `UNIQUE`). |
+| `contratos` | 1:N | `contrato_versoes` | Um contrato pode ter várias versões guardadas (segunda via). |
+| `usuarios` | 1:N | `contrato_versoes` | Um usuário pode fazer várias correções de contrato. |
 | `contratos` | 1:N | `contrato_itens` | Um contrato tem vários itens. |
 | `produtos` | 1:N | `contrato_itens` | Um produto pode aparecer em vários itens de contrato (N:N entre contratos e produtos). |
 | `unidades_fisicas` | 1:N | `agenda_unidades` | Um contêiner pode ter vários períodos na agenda. |
