@@ -27,7 +27,6 @@ A Viabilidade Operacional avalia as competências técnicas e as ferramentas nec
 | **CSS3** | Box model, Flexbox, CSS Grid, *media queries* para responsividade e regras específicas para impressão (`@media print`). | Estilização visual e formatação de documentos para impressão. |
 | **Bootstrap** | Sistema de grid responsivo (12 colunas), classes utilitárias e componentes prontos (modais, tabelas, alertas, *cards*). | Padronização visual e adaptação rápida para computadores e dispositivos móveis. |
 | **Git & GitHub** | Versionamento (`clone`, `branch`, `commit`, `pull`, `push`, `merge`), resolução de conflitos, *feature branching* e *Pull Requests*. | Controle de versões e integração contínua do código da equipe. |
-| **VS Code Live Share** | Uso do VS Code, rede e fluxo colaborativo com Git. | Programação em par (*pair programming*) e depuração em tempo real entre os desenvolvedores. |
 
 ---
 
